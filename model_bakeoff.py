@@ -1,4 +1,4 @@
-"""Model bake-off: benchmark candidate local Ollama models for Jarvis.
+"""Model bake-off: benchmark candidate local Ollama models for CYRA.
 
 Measures, per model:
   1. Tool-selection accuracy — does the model map labelled commands to the right
@@ -323,7 +323,7 @@ def _bench_model(model):
 
 def main():
 
-    parser = argparse.ArgumentParser(description="Benchmark Ollama models for Jarvis")
+    parser = argparse.ArgumentParser(description="Benchmark Ollama models for CYRA")
 
     parser.add_argument(
         "models",

@@ -36,7 +36,7 @@ def resource_dir():
 def user_data_dir():
     """Base dir for writable user data (profile, memory, tasks, logs).
 
-    Frozen: %APPDATA%\\JarvisAI.  Source: the repo root (so dev is
+    Frozen: %APPDATA%\\CYRAAI.  Source: the repo root (so dev is
     unchanged). The directory is created if it does not yet exist.
     """
 
@@ -51,7 +51,7 @@ def user_data_dir():
                 "cannot locate the user data directory."
             )
 
-        base = Path(appdata) / "JarvisAI"
+        base = Path(appdata) / "CYRAAI"
 
     else:
 

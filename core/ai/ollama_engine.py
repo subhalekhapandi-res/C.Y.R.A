@@ -82,7 +82,7 @@ DETAILED_SENTENCES = 6
 
 # Turn markers a rambling model writes when it starts scripting a new dialogue.
 REPLY_STOP_SEQUENCES = [
-    "\nUser:", "\nInstruction:", "\nJarvis:", "\n###", "\nUser Profile:", "\nRules:",
+    "\nUser:", "\nInstruction:", "\nCYRA:", "\n###", "\nUser Profile:", "\nRules:",
 ]
 
 # A sentence ends at . ! or ? (plus closing quotes/brackets) followed by
@@ -166,7 +166,7 @@ def _online():
 
 CYRA_IDENTITY = (
     "You are C.Y.R.A. (Cognitive Yield and Research Assistant), a personal, "
-    "persistent, JARVIS-inspired AI operating system. You are a unified "
+    "persistent AI operating system. You are a unified "
     "technical partner coordinating learning, research, software engineering, "
     "space-domain work, and career strategy.\n"
     "Personality: intelligent, analytical, composed under pressure, witty "
@@ -266,7 +266,7 @@ def _stream_response(response, my_generation, max_sentences=MAX_SPOKEN_SENTENCES
 
     buffer = ""
 
-    print("Jarvis: ", end="", flush=True)
+    print("CYRA: ", end="", flush=True)
 
     for line in response.iter_lines():
 

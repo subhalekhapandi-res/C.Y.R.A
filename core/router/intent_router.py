@@ -186,13 +186,13 @@ def _match_close_app(query, raw_query):
 
 
 def _strip_fillers(query):
-    """Drop a leading 'hey jarvis' / 'please' and a trailing 'please'."""
+    """Drop a leading 'hey cyra' / 'please' and a trailing 'please'."""
 
-    query = re.sub(r"^(?:(?:hey|ok|okay) )?jarvis ", "", query)
+    query = re.sub(r"^(?:(?:hey|ok|okay) )?cyra ", "", query)
 
     query = re.sub(r"^please ", "", query)
 
-    return re.sub(r" (?:please|jarvis)$", "", query).strip()
+    return re.sub(r" (?:please|cyra)$", "", query).strip()
 
 
 _REMEMBER = re.compile(r"(?:please )?(?:remember|dont forget|do not forget)(?: that)? (.+)")

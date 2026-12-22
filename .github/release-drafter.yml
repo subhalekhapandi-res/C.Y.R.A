@@ -39,6 +39,6 @@ version-resolver:
       - "documentation"
   default: patch
 template: |
-  ## What's Changed in Jarvis-py 🎉
+  ## What's Changed in CYRA-py 🎉
 
   $CHANGES

@@ -13,7 +13,7 @@ from core.agent.registry import ToolCall
     ("shutdown", True),
     ("stop listening", True),
     # A bare substring test ended the session on ordinary speech that merely
-    # contains an exit word, so Jarvis went quiet mid-conversation.
+    # contains an exit word, so CYRA went quiet mid-conversation.
     ("i exited the app", False),
     ("the exits are marked", False),
     ("shutdowns are scheduled monthly", False),

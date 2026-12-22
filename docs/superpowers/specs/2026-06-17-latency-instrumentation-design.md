@@ -5,7 +5,7 @@
 ## Why
 
 v3.5 is the speed milestone. Every other piece (TTS engine reuse, warm-start,
-faster routing, model bake-off) claims to make Jarvis faster — but today there is
+faster routing, model bake-off) claims to make CYRA faster — but today there is
 no measurement, so "faster" is a vibe. This piece adds **per-stage turn timing**
 so the rest of v3.5 is evidence-based and a latency budget can be enforced.
 

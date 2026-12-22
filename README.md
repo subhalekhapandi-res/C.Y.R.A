@@ -1,9 +1,9 @@
-# JARVIS-PY
+# CYRA-PY
 
 ![Python](https://img.shields.io/badge/Python-3.10%2B-blue)
 ![Ollama](https://img.shields.io/badge/LLM-Ollama-black)
 ![Platform](https://img.shields.io/badge/platform-Windows-0078D6)
-[![CI](https://github.com/Shaan-alpha/jarvis-py/actions/workflows/ci.yml/badge.svg)](https://github.com/Shaan-alpha/jarvis-py/actions/workflows/ci.yml)
+[![CI](https://github.com/Shaan-alpha/cyra-py/actions/workflows/ci.yml/badge.svg)](https://github.com/Shaan-alpha/cyra-py/actions/workflows/ci.yml)
 ![License](https://img.shields.io/badge/license-MIT-green)
 [![Sponsor](https://img.shields.io/badge/Sponsor-💖_Support-EC4899)](https://github.com/sponsors/Shaan-alpha)
 
@@ -11,7 +11,7 @@
 
 ## Overview
 
-JARVIS-PY is a Python voice assistant built for:
+CYRA-PY is a Python voice assistant built for:
 
 - Local-first, offline-capable operation
 - Real-time voice interaction with **interruptible replies** (Stop button / `Esc` / type a new query)
@@ -24,7 +24,7 @@ JARVIS-PY is a Python voice assistant built for:
 
 ## Platform support
 
-JARVIS-PY is **developed and tested on Windows**. The voice/LLM/memory core
+CYRA-PY is **developed and tested on Windows**. The voice/LLM/memory core
 (wake word, STT, TTS, Ollama, semantic + document memory) is portable, but the
 built-in OS automation (app launch/close and system status) currently targets
 Windows (`os.startfile`, `taskkill`, SAPI5 voices). macOS/Linux parity is on the
@@ -41,7 +41,7 @@ LLM tool-agent only runs when the phrasing is fuzzy *and* an action verb is pres
 ```mermaid
 flowchart TD
     MIC(["🎙️ microphone"])
-    WAKE{"<b>openWakeWord</b><br/>hey_jarvis · ONNX, ~1 MB"}
+    WAKE{"<b>openWakeWord</b><br/>hey_cyra · ONNX, ~1 MB"}
 
     subgraph STT ["Speech in"]
         direction TB
@@ -69,7 +69,7 @@ flowchart TD
     REG["<b>@tool registry</b><br/>drop a .py in plugins/, decorate,<br/>auto-discovered at startup<br/>registered with router <i>and</i> agent"]
 
     TTS["<b>Streaming sentence-level TTS queue</b><br/>pyttsx3 · SAPI5 / NSSpeech / espeak<br/>each sentence completes before the next"]
-    STOP{"<b>Stop</b> · Esc · new query<br/>hey Jarvis"}
+    STOP{"<b>Stop</b> · Esc · new query<br/>hey CYRA"}
     SPK(["🔊 speech out"])
     HUD["<b>HUD panel</b> · always-on-top<br/>glassmorphism orb, audio-reactive<br/>cyan by day, warmer by night"]
     TIMER["<b>reminders</b> · threading.Timer<br/>persisted across restarts"]
@@ -96,9 +96,9 @@ flowchart TD
     class SEM,RAG,PROF,REG store
 ```
 
-Everything above runs on your machine; online lookups are optional. Saying "hey Jarvis"
-interrupts reliably while Jarvis is still thinking. Mid-speech it can be missed, because the
-mic also hears Jarvis's voice (no echo cancellation), so the sure interrupts are the Stop
+Everything above runs on your machine; online lookups are optional. Saying "hey CYRA"
+interrupts reliably while CYRA is still thinking. Mid-speech it can be missed, because the
+mic also hears CYRA's voice (no echo cancellation), so the sure interrupts are the Stop
 button, Esc, or the next typed question.
 
 ---
@@ -106,13 +106,13 @@ button, Esc, or the next typed question.
 ## Core Features
 
 ### Speech
-- **Wake word**: openWakeWord `hey_jarvis` (ONNX, ~1 MB)
+- **Wake word**: openWakeWord `hey_cyra` (ONNX, ~1 MB)
 - **STT online**: Google (`speech_recognition.recognize_google`)
 - **STT offline**: Vosk (local model, auto-fallback when offline)
 - **TTS**: pyttsx3 (SAPI5 / NSSpeechSynthesizer / espeak)
 - **Streaming sentence-level TTS queue** — each sentence speaks fully before the next, no cut-offs
-- **Interruptible replies** — a **Stop** button, `Esc`, typing a new query, or saying "hey Jarvis" cuts Jarvis off. "Hey Jarvis" is reliable while it's still thinking; mid-speech it can be missed, because the mic also hears Jarvis's voice (no echo cancellation)
-- **Snappy turns** — answers start about 0.9 s after you stop talking; the model starts loading the moment you say "hey Jarvis"
+- **Interruptible replies** — a **Stop** button, `Esc`, typing a new query, or saying "hey CYRA" cuts CYRA off. "Hey CYRA" is reliable while it's still thinking; mid-speech it can be missed, because the mic also hears CYRA's voice (no echo cancellation)
+- **Snappy turns** — answers start about 0.9 s after you stop talking; the model starts loading the moment you say "hey CYRA"
 
 ### Brain
 - Local LLM via Ollama (default `phi3`), grounded: it sees the current date/time and online state, says "I don't know" rather than guessing, and never claims actions it didn't take
@@ -128,7 +128,7 @@ button, Esc, or the next typed question.
 - LLM chat as final fallback
 
 ### Files
-- Find, open, move, rename and delete (to the Recycle Bin, after a "yes") across Desktop, Documents (OneDrive-aware), Downloads, Pictures, Music, Videos and the Jarvis workspace
+- Find, open, move, rename and delete (to the Recycle Bin, after a "yes") across Desktop, Documents (OneDrive-aware), Downloads, Pictures, Music, Videos and the CYRA workspace
 - Local search across files, documents and memory
 
 ### Tasks
@@ -184,7 +184,7 @@ Detailed: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
 ## Project Layout
 
 ```text
-jarvis-py/
+cyra-py/
 ├── app.py                  # main loop
 ├── build_memory.py         # rebuild PDF vector index
 ├── debug_wake.py           # diagnose wake-word + mic
@@ -218,8 +218,8 @@ jarvis-py/
 ## Installation
 
 ```bash
-git clone https://github.com/Shaan-alpha/jarvis-py.git
-cd jarvis-py
+git clone https://github.com/Shaan-alpha/cyra-py.git
+cd cyra-py
 python -m venv venv
 venv\Scripts\activate          # Windows
 pip install -r requirements.txt
@@ -243,7 +243,7 @@ Auto-downloaded into the openWakeWord package on first run (one-time, ~1 MB). Fo
 
 ### User profile
 
-Optional, see [data/profile/README.md](data/profile/README.md) to pre-populate `user_profile.json` so Jarvis greets you by name.
+Optional, see [data/profile/README.md](data/profile/README.md) to pre-populate `user_profile.json` so CYRA greets you by name.
 
 ### Documents (PDF RAG)
 
@@ -257,9 +257,9 @@ Optional; drop PDFs in `data/documents/` and run `python build_memory.py`. See [
 python app.py
 ```
 
-Speak the wake phrase **"hey jarvis"**, wait for *"Yes Boss?"*, then issue your command.
+Speak the wake phrase **"hey cyra"**, wait for *"Yes Boss?"*, then issue your command.
 
-**Interrupting:** saying *"hey jarvis"* again while Jarvis is talking *can* cut the current sentence off, but it's unreliable; the mic hears Jarvis's own voice (no echo cancellation). For reliable interruption, run the HUD (`--hud`) and use the **Stop** button, `Esc`, or type a new query.
+**Interrupting:** saying *"hey cyra"* again while CYRA is talking *can* cut the current sentence off, but it's unreliable; the mic hears CYRA's own voice (no echo cancellation). For reliable interruption, run the HUD (`--hud`) and use the **Stop** button, `Esc`, or type a new query.
 
 **Exit / sleep:** say *"bye"*, *"goodbye"*, *"exit"*, *"shutdown"*, or *"stop listening"*. Or wait 20 s in silence.
 
@@ -288,16 +288,16 @@ Speak the wake phrase **"hey jarvis"**, wait for *"Yes Boss?"*, then issue your 
 When online, "who is / what is / tell me about" questions and weather go to free,
 keyless public services: Wikipedia, DuckDuckGo Instant Answer and Open-Meteo. The
 question text is sent to them. Set `ONLINE_LOOKUPS = False` in
-`config/settings.py` to keep every query on this PC; offline, Jarvis says so or
+`config/settings.py` to keep every query on this PC; offline, CYRA says so or
 answers from its local model.
 
 ## Desktop HUD (optional)
 
 Launch a compact, always-on-top **HUD panel** (380×360) with native Windows 11
 rounded corners: a **fluid glass orb** that reacts to state and shrinks while a
-reply is showing, streaming captions (your words *and* Jarvis's reply, selectable
-and scrollable from the first line), a type-to-Jarvis box with ↑/↓ history, a
-**Stop** button (or `Esc`) to cut Jarvis off, reminder toasts, and a status chip
+reply is showing, streaming captions (your words *and* CYRA's reply, selectable
+and scrollable from the first line), a type-to-CYRA box with ↑/↓ history, a
+**Stop** button (or `Esc`) to cut CYRA off, reminder toasts, and a status chip
 in the title bar (model + online; CPU and battery on hover). The theme adapts to
 the time of day: **cyan** by day, **gold** in the evening, **frosted** at night.
 
@@ -305,12 +305,12 @@ the time of day: **cyan** by day, **gold** in the evening, **frosted** at night.
 python app.py --hud
 ```
 
-![The compact Jarvis HUD: title bar with a model/online chip, a small glass orb with a Speaking pill and Stop button, a readable reply caption, and a type-to-Jarvis box](assets/hud.png)
+![The compact CYRA HUD: title bar with a model/online chip, a small glass orb with a Speaking pill and Stop button, a readable reply caption, and a type-to-CYRA box](assets/hud.png)
 
 The HUD is a separate [pywebview](https://pywebview.flowrl.com/) window that talks
 to the voice core over a local WebSocket; fully free and local. Without `--hud`,
 the assistant behaves exactly as above. (Note: interrupting by *speaking* while
-Jarvis talks isn't supported (the mic would hear its own voice) so use the Stop
+CYRA talks isn't supported (the mic would hear its own voice) so use the Stop
 button, `Esc`, or just type the next question to interrupt.)
 
 ---
@@ -339,7 +339,7 @@ def roll_dice(sides=6):
     return f"You rolled a {random.randint(1, sides)} on a {sides}-sided die."
 ```
 
-Now say *"hey jarvis… roll a dice"* and Jarvis calls your tool, speaking the
+Now say *"hey cyra… roll a dice"* and CYRA calls your tool, speaking the
 returned string. The same `@tool` decorator powers the built-in actions in
 [core/agent/builtins.py](core/agent/builtins.py) (open/close apps, volume,
 clipboard, system status, web search).
@@ -357,15 +357,15 @@ Produce a standalone one-folder app with [PyInstaller](https://pyinstaller.org/)
 .\build.ps1
 ```
 
-Output: `dist\JarvisAI\Jarvis.exe`. On **first launch** it opens a setup HUD that
+Output: `dist\CYRAAI\CYRA.exe`. On **first launch** it opens a setup HUD that
 checks prerequisites, offers to pull the model, and captures your name; later
 launches are voice-only (`--hud` to show the HUD).
 
 **The target machine still needs** [Ollama](https://ollama.com) installed with a
 model pulled (`ollama pull phi3`) and the Microsoft **WebView2 runtime** (for the
-HUD). User data lives in `%APPDATA%\JarvisAI`.
+HUD). User data lives in `%APPDATA%\CYRAAI`.
 
-To sanity-check a build, run `dist\JarvisAI\Jarvis.exe --check-paths`; it prints
+To sanity-check a build, run `dist\CYRAAI\CYRA.exe --check-paths`; it prints
 where the bundled models and HUD assets resolve and exits, without needing a mic
 or Ollama.
 
@@ -378,8 +378,8 @@ All config in [config/settings.py](config/settings.py):
 | Key | Default | Purpose |
 |---|---|---|
 | `MODEL_NAME` | `phi3` | Ollama model |
-| `WAKE_WORD` | `hey_jarvis` | openWakeWord model name |
-| `WAKE_MODEL_PATH` | `models/wake/hey_jarvis_v0.1.onnx` | Project-local wake-word ONNX override |
+| `WAKE_WORD` | `hey_cyra` | openWakeWord model name |
+| `WAKE_MODEL_PATH` | `models/wake/hey_cyra_v0.1.onnx` | Project-local wake-word ONNX override |
 | `WAKE_THRESHOLD` | `0.3` | Wake-word confidence cutoff |
 | `WAKE_CONSECUTIVE` | `1` | Frames over threshold required to fire (raise to debounce false wakes) |
 | `SESSION_TIMEOUT` | `20` | Seconds of silence before returning to sleep |
@@ -399,9 +399,9 @@ All config in [config/settings.py](config/settings.py):
 
 ## ⭐ Star History & Community
 
-We welcome contributions, bug reports, and feature requests! Check out our new interactive issue forms if you have ideas for new tool agents or integrations. If you find Jarvis helpful, consider giving it a star or sponsoring the project!
+We welcome contributions, bug reports, and feature requests! Check out our new interactive issue forms if you have ideas for new tool agents or integrations. If you find CYRA helpful, consider giving it a star or sponsoring the project!
 
-[![GitHub stars](https://img.shields.io/github/stars/Shaan-alpha/jarvis-py?style=for-the-badge&logo=github)](https://github.com/Shaan-alpha/jarvis-py/stargazers) [![Star History](https://img.shields.io/badge/%F0%9F%93%88_Star_History-view-1F6FEB?style=for-the-badge)](https://star-history.com/#Shaan-alpha/jarvis-py&Date)
+[![GitHub stars](https://img.shields.io/github/stars/Shaan-alpha/cyra-py?style=for-the-badge&logo=github)](https://github.com/Shaan-alpha/cyra-py/stargazers) [![Star History](https://img.shields.io/badge/%F0%9F%93%88_Star_History-view-1F6FEB?style=for-the-badge)](https://star-history.com/#Shaan-alpha/cyra-py&Date)
 
 ---
 

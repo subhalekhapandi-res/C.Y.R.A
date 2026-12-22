@@ -1,15 +1,15 @@
-# Jarvis HUD — Design Spec
+# CYRA HUD — Design Spec
 
 - **Date:** 2026-05-30
 - **Status:** Draft for review
 - **Owner:** Shaan Satsangi
-- **Feature:** A desktop "HUD panel" overlay for jarvis-py — the headline, screenshot-worthy feature to drive GitHub adoption.
+- **Feature:** A desktop "HUD panel" overlay for cyra-py — the headline, screenshot-worthy feature to drive GitHub adoption.
 
 ---
 
 ## 1. Summary
 
-Add a **desktop HUD** to jarvis-py: a compact, always-on-top, corner-docked
+Add a **desktop HUD** to cyra-py: a compact, always-on-top, corner-docked
 "control-center" panel that visualizes the assistant in real time and lets the
 user interact by voice **or** text.
 
@@ -17,8 +17,8 @@ The HUD shows:
 
 - An animated **orb** reflecting voice state (idle / listening / thinking / speaking).
 - A live **waveform** driven by microphone level.
-- **Streaming captions** — the user's recognized speech and Jarvis's reply as it streams.
-- A **type-to-Jarvis** text input (use it with no mic).
+- **Streaming captions** — the user's recognized speech and CYRA's reply as it streams.
+- A **type-to-CYRA** text input (use it with no mic).
 - A **status row**: CPU %, battery %/charging, active model, online/offline.
 
 The HUD theme **auto-switches by time of day** — cyan (day), gold (evening),
@@ -115,7 +115,7 @@ All messages are JSON objects with a `type` field and a `ts` (epoch seconds).
 | `type` | Payload | Effect |
 |---|---|---|
 | `text_query` | `{text}` | Inject typed text into the same pipeline as a spoken query (`process_query`) |
-| `wake` | `{}` | "Activate" — same effect as saying "hey jarvis" |
+| `wake` | `{}` | "Activate" — same effect as saying "hey cyra" |
 | `stop` | `{}` | Barge-in: `stop_speaking()` + clear the TTS queue |
 
 Theme override is **client-side only** (localStorage) and never sent to the core.

@@ -1,4 +1,4 @@
-"""Long-term memory: only what the user explicitly asked Jarvis to remember.
+"""Long-term memory: only what the user explicitly asked CYRA to remember.
 
 Replaces the store that saved every chat turn (junk, duplicates and the
 model's own wrong answers, all re-injected into later prompts). Facts are

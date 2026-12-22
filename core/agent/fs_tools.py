@@ -655,7 +655,7 @@ def recent_files():
     )
 
 
-@tool("list_files", "List the files in your Jarvis workspace folder")
+@tool("list_files", "List the files in your CYRA workspace folder")
 def list_files():
 
     names = sorted(p.name for p in _workspace().iterdir() if p.is_file())
@@ -673,7 +673,7 @@ def list_files():
 
 @tool(
     "read_file",
-    "Read a text file from your Jarvis workspace folder",
+    "Read a text file from your CYRA workspace folder",
     params={
         "name": {
             "type": "str",
@@ -713,7 +713,7 @@ def read_file(name):
 
 @tool(
     "write_file",
-    "Save text to a new file in your Jarvis workspace folder",
+    "Save text to a new file in your CYRA workspace folder",
     params={
         "name": {
             "type": "str",
@@ -754,7 +754,7 @@ def write_file(name, content):
 
 @tool(
     "search_files",
-    "Find files in your Jarvis workspace whose name matches a query",
+    "Find files in your CYRA workspace whose name matches a query",
     params={
         "query": {
             "type": "str",

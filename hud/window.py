@@ -114,7 +114,7 @@ def launch():
     api = _Api()
 
     window = webview.create_window(
-        "Jarvis",
+        "CYRA",
         url=url,
         js_api=api,
         width=HUD_WIDTH,

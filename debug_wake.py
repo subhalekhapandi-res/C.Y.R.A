@@ -4,14 +4,14 @@ Debug the wake-word detector.
 Run:
     python debug_wake.py
 
-Prints the live `hey_jarvis` confidence score every audio chunk so you
+Prints the live `hey_cyra` confidence score every audio chunk so you
 can see whether the model is hearing you at all.
 
-- If you NEVER see scores above 0.10 when saying "hey jarvis" loudly:
+- If you NEVER see scores above 0.10 when saying "hey cyra" loudly:
     the mic isn't reaching the model. Check OS mic / default device.
 - If scores peak around 0.20-0.40 but never hit 0.50:
     lower WAKE_THRESHOLD in config/settings.py (try 0.30).
-- If you see >0.50 spikes when you say "hey jarvis":
+- If you see >0.50 spikes when you say "hey cyra":
     the model works. Your real app threshold is fine.
 
 Press Ctrl+C to quit.
@@ -104,7 +104,7 @@ def main():
     )
 
     print(
-        "\n=== Listening. Say 'hey jarvis' a few times. ==="
+        "\n=== Listening. Say 'hey cyra' a few times. ==="
     )
 
     print(

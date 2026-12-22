@@ -1,8 +1,8 @@
-# Jarvis Architecture
+# CYRA Architecture
 
 ## Overview
 
-Jarvis is a modular, local-first AI voice assistant built with Python. The
+CYRA is a modular, local-first AI voice assistant built with Python. The
 design goal is to evolve from a single-loop voice assistant into a scalable,
 offline-capable AI desktop companion — without giant single files.
 
@@ -18,7 +18,7 @@ USER SPEAKS  (or types in the HUD)
     │
     ▼
 Wake-word detection (openWakeWord, ONNX)        core/speech/openwakeword_listener.py
-    │  "hey jarvis" > WAKE_THRESHOLD
+    │  "hey cyra" > WAKE_THRESHOLD
     ▼
 Speech-to-text (raw text)                       core/speech/engine.py
     ├─ online?  → Google STT                    core/speech/online_recognizer.py
@@ -50,7 +50,7 @@ respond(): HUD caption + TTS queue               core/speech/reply.py
 Serialized sentence-level TTS queue → pyttsx3    core/speech/tts_queue.py, engine.py
     ▲
     │  barge-in: Stop / Esc / a newly typed query → cancel_generation() +
-    │  stop_speaking() + clear_queue(). "hey jarvis" mid-speech also works but is
+    │  stop_speaking() + clear_queue(). "hey cyra" mid-speech also works but is
     └─ unreliable over the speakers (no echo cancellation).
 ```
 
@@ -69,7 +69,7 @@ Serialized sentence-level TTS queue → pyttsx3    core/speech/tts_queue.py, eng
 | `core/state/` | Session lifecycle + silence timeout; in-RAM `conversation` (last 3 turns, last file results, pending confirmations) |
 | `core/utils/` | Structured logger, greeting/date helpers |
 | `core/text.py`, `core/calc.py`, `core/net.py` | Stdlib helpers: input normalizer + spoken times/filenames; offline arithmetic (AST whitelist); connectivity check |
-| `core/paths.py` | Path resolver: `resource_dir()` (bundled assets, → `sys._MEIPASS` when frozen) / `user_data_dir()` (writable, → `%APPDATA%\JarvisAI` when frozen). Stdlib-only |
+| `core/paths.py` | Path resolver: `resource_dir()` (bundled assets, → `sys._MEIPASS` when frozen) / `user_data_dir()` (writable, → `%APPDATA%\CYRAAI` when frozen). Stdlib-only |
 | `core/setup/` | First-run checks (Ollama/model/mic/WebView2), mic auto-detect, streamed `pull_model`, `is_first_run()` — backs the HUD setup wizard |
 | `core/hud/` + `hud/` | **Optional** desktop HUD — event bus, WebSocket server, stats/theme emitter (Python) + a pywebview-hosted vanilla-web panel (fluid-blob orb, captions, Stop button). Auto-opens on first run; otherwise active only with `python app.py --hud`. The core is untouched without it |
 | `config/` | Central `settings.py` — all tunables in one place |

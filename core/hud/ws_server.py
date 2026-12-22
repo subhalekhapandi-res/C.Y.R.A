@@ -66,7 +66,7 @@ def _origin_allowed(origin):
 
     The HUD loads from file:// (pywebview), which sends ``Origin: null`` or no
     Origin at all, so null/absent/file: are allowed. We reject http(s):// so a
-    web page you visit while Jarvis runs can't connect to ws://127.0.0.1 and
+    web page you visit while CYRA runs can't connect to ws://127.0.0.1 and
     drive commands (open/close apps, write files) — the classic local-WebSocket
     / DNS-rebinding surface.
     """
@@ -197,7 +197,7 @@ async def _serve():
 def _run_server_loop():
     """Own the event loop for the server thread, and never die silently.
 
-    Binding fails when something already holds the port — almost always a Jarvis
+    Binding fails when something already holds the port — almost always a CYRA
     that is still running. That used to surface as an unhandled exception in a
     daemon thread: the app carried on, the HUD reconnected forever against a
     socket nobody was listening on, and nothing said why."""
@@ -212,7 +212,7 @@ def _run_server_loop():
         logger.error(
             f"HUD WebSocket server could not start on "
             f"{HUD_WS_HOST}:{HUD_WS_PORT} ({e}). "
-            f"Is another Jarvis already running? The HUD will not connect."
+            f"Is another CYRA already running? The HUD will not connect."
         )
     except Exception:
         logger.exception("HUD WebSocket server stopped unexpectedly")

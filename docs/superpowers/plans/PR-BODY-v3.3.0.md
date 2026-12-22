@@ -6,7 +6,7 @@
 > was drafted (fluid-blob orb, Stop/Esc + typed barge-in, wake-word + STT fixes) —
 > see `CHANGELOG.md` for the complete list.
 
-Makes jarvis-py a ship-ready app you can hand to someone: a Windows one-folder
+Makes cyra-py a ship-ready app you can hand to someone: a Windows one-folder
 build, a first-run setup wizard, robust path resolution, microphone auto-detect,
 and graceful degradation. The voice/LLM/memory core is unchanged for dev runs
 (`python app.py [--hud]` behaves exactly as before).
@@ -17,11 +17,11 @@ and graceful degradation. The voice/LLM/memory core is unchanged for dev runs
 ## What's in it
 
 **Packaging**
-- `jarvis.spec` (PyInstaller one-folder) + `build.ps1` produce `dist/JarvisAI/`
-  (`Jarvis.exe` + `_internal/` + bundled `models/` + `hud/web`). `pyinstaller>=6.0`
+- `cyra.spec` (PyInstaller one-folder) + `build.ps1` produce `dist/CYRAAI/`
+  (`CYRA.exe` + `_internal/` + bundled `models/` + `hud/web`). `pyinstaller>=6.0`
   added to `requirements-dev.txt` (build-only; not used in CI).
 - New `core/paths.py` resolver: `resource_dir()` for bundled/read-only assets and
-  `user_data_dir()` (→ `%APPDATA%\JarvisAI` when frozen) for writable data. All of
+  `user_data_dir()` (→ `%APPDATA%\CYRAAI` when frozen) for writable data. All of
   logs, profile, tasks, memory, documents, and model paths now route through it, so
   a frozen app reads/writes in the right places instead of CWD-relative guesses.
 
@@ -45,8 +45,8 @@ and graceful degradation. The voice/LLM/memory core is unchanged for dev runs
 - **Build-breaking lint:** `0` (`flake8 --select=E9,F63,F7,F82,F401`).
 - **Quality lint:** `8` warnings, all pre-existing (complexity on `_start_hud`/
   `execute_tool`; E731/F841 in tests) — none introduced here.
-- **PyInstaller build:** `.\build.ps1` produces `dist\JarvisAI\` successfully.
-  Verified against the real frozen exe: `Jarvis.exe --check-paths` reports
+- **PyInstaller build:** `.\build.ps1` produces `dist\CYRAAI\` successfully.
+  Verified against the real frozen exe: `CYRA.exe --check-paths` reports
   `frozen=True`, `resource_dir=...\_internal`, and all bundled asset paths `[OK]`;
   the full import chain (incl. the `vosk`/`faiss` native libs) loads, reaches
   "Listening for wake word", and the HUD window opens + connects over WS. _Three
@@ -58,7 +58,7 @@ and graceful degradation. The voice/LLM/memory core is unchanged for dev runs
   6 one-folder builds put bundled `datas` under `_internal/`, not beside the exe, so
   the old `Path(sys.executable).parent` resolved one level too high and missed the
   models + HUD UI.
-- `jarvis.spec`: uses `collect_all()` for `vosk`/`openwakeword`/`faiss`/`fastembed`.
+- `cyra.spec`: uses `collect_all()` for `vosk`/`openwakeword`/`faiss`/`fastembed`.
   A bare `hiddenimport` collects only Python modules; `vosk` loads `libvosk.dll` at
   import, so the native DLLs + bundled ONNX models must be collected too (otherwise
   `import vosk` crashes in the frozen exe).
@@ -84,13 +84,13 @@ and graceful degradation. The voice/LLM/memory core is unchanged for dev runs
 > Run on Windows with the models present under `models/` (Vosk + wake ONNX). Replace
 > each line with the outcome.
 
-- [x] `.\build.ps1` → `dist\JarvisAI\Jarvis.exe` exists; models + HUD bundled under
-      `_internal/`. `Jarvis.exe --check-paths` → all asset paths `[OK]`. _(done by Claude)_
-- [ ] **First run:** move `dist\JarvisAI\` to a clean path, run `Jarvis.exe` → setup HUD
+- [x] `.\build.ps1` → `dist\CYRAAI\CYRA.exe` exists; models + HUD bundled under
+      `_internal/`. `CYRA.exe --check-paths` → all asset paths `[OK]`. _(done by Claude)_
+- [ ] **First run:** move `dist\CYRAAI\` to a clean path, run `CYRA.exe` → setup HUD
       opens automatically, runs checks, allows model pull + name entry + Start.
-      `%APPDATA%\JarvisAI\data\profile\user_profile.json` written.
-- [ ] **Second run:** relaunch `Jarvis.exe` (no flag) → voice-only, no HUD.
-      `Jarvis.exe --hud` → HUD appears. "hey jarvis" → it responds.
+      `%APPDATA%\CYRAAI\data\profile\user_profile.json` written.
+- [ ] **Second run:** relaunch `CYRA.exe` (no flag) → voice-only, no HUD.
+      `CYRA.exe --hud` → HUD appears. "hey cyra" → it responds.
 - [ ] **Degradation:** stop Ollama, ask a query → says it can't reach Ollama, stays alive.
       Unplug mic + relaunch → clear "no microphone" message + clean exit.
 

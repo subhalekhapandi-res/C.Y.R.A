@@ -8,7 +8,7 @@ __pycache__/
 
 logs/
 
-# PyInstaller build artifacts (jarvis.spec is committed; its output is not)
+# PyInstaller build artifacts (cyra.spec is committed; its output is not)
 build/
 dist/
 

@@ -2,7 +2,7 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Replace jarvis-py's flat, parameterless tool-agent with a parameterized tool protocol, a decorator-based registry, and a drop-in plugin loader — proven by one parameterized built-in (`open_app`) and one example plugin (`roll_dice`).
+**Goal:** Replace cyra-py's flat, parameterless tool-agent with a parameterized tool protocol, a decorator-based registry, and a drop-in plugin loader — proven by one parameterized built-in (`open_app`) and one example plugin (`roll_dice`).
 
 **Architecture:** Tools register as `ToolSpec`s (name + description + typed `ParamSpec` args + handler callable) via a `@tool(...)` decorator into a process-wide registry. The LLM selector (`decide_tool`) builds its prompt from the registry, returns a validated `ToolCall | None`; the executor (`execute_tool`) is a generic registry lookup + dispatch. A loader imports built-ins and any `plugins/*.py` so their decorators self-register. Everything degrades to normal chat on any error.
 
@@ -38,7 +38,7 @@
 | `tests/test_process_query.py` | Regression: `decide_tool` patched to return `None`. | 7 |
 | `plugins/roll_dice.py` + `plugins/README.md` | Example drop-in plugin + the contract docs. | 8 |
 | `core/agent/tool_registry.py` | **Deleted** (superseded by `registry.py`). | 9 |
-| `jarvis.spec` | Add `("plugins", "plugins")` to `datas` for the frozen build. | 9 |
+| `cyra.spec` | Add `("plugins", "plugins")` to `datas` for the frozen build. | 9 |
 
 ---
 
@@ -1197,7 +1197,7 @@ from core.agent.loader import (
 )
 ```
 
-- [ ] **Step 2: Call `init_tools()` once at startup.** In `main()` ([app.py:371-373](../../../app.py)), right after `logger.info("Starting Jarvis...")`, add:
+- [ ] **Step 2: Call `init_tools()` once at startup.** In `main()` ([app.py:371-373](../../../app.py)), right after `logger.info("Starting CYRA...")`, add:
 
 ```python
     init_tools()
@@ -1323,10 +1323,10 @@ def roll_dice(sides=6):
 - [ ] **Step 4: Create `plugins/README.md`**
 
 ```markdown
-# Jarvis plugins
+# CYRA plugins
 
-Drop a `*.py` file in this folder (or in `%APPDATA%\JarvisAI\plugins` when
-running the packaged app) and Jarvis picks up its tools on the next launch —
+Drop a `*.py` file in this folder (or in `%APPDATA%\CYRAAI\plugins` when
+running the packaged app) and CYRA picks up its tools on the next launch —
 no core edits required.
 
 ## Contract
@@ -1351,13 +1351,13 @@ def roll_dice(sides=6):
 ```
 
 - Supported param `type`s: `"str"`, `"int"`.
-- The handler returns a short string Jarvis speaks back (or `None`).
+- The handler returns a short string CYRA speaks back (or `None`).
 - Files whose name starts with `_` are ignored.
-- A plugin that raises on import is logged and skipped — it won't crash Jarvis.
+- A plugin that raises on import is logged and skipped — it won't crash CYRA.
 
 ## Trust
 
-Plugins are **trusted local code** and run in Jarvis's own process — exactly
+Plugins are **trusted local code** and run in CYRA's own process — exactly
 like an editor extension you choose to install. Only add plugins you trust.
 ```
 
@@ -1381,7 +1381,7 @@ Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>"
 
 **Files:**
 - Delete: `core/agent/tool_registry.py`
-- Modify: `jarvis.spec` (add plugins to `datas`)
+- Modify: `cyra.spec` (add plugins to `datas`)
 
 - [ ] **Step 1: Confirm nothing imports the old flat registry**
 
@@ -1394,7 +1394,7 @@ Expected: the only hit is `core/agent/tool_registry.py` itself (Task 5 already r
 git rm core/agent/tool_registry.py
 ```
 
-- [ ] **Step 3: Add `plugins/` to the frozen build.** In `jarvis.spec`, edit the `datas` list ([jarvis.spec:11-14](../../../jarvis.spec)):
+- [ ] **Step 3: Add `plugins/` to the frozen build.** In `cyra.spec`, edit the `datas` list ([cyra.spec:11-14](../../../cyra.spec)):
 
 ```python
 datas = [
@@ -1422,7 +1422,7 @@ Expected: `execute_tool` no longer appears; only pre-existing warnings remain (t
 - [ ] **Step 7: Commit**
 
 ```bash
-git add jarvis.spec
+git add cyra.spec
 git commit -m "chore(agent): drop flat tool_registry; bundle plugins/ in the frozen build
 
 Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>"
@@ -1433,7 +1433,7 @@ Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>"
 ## Final state
 
 - New: `core/agent/registry.py`, `core/agent/builtins.py`, `core/agent/loader.py`, `plugins/roll_dice.py`, `plugins/README.md`, `tests/conftest.py`, `tests/test_registry.py`, `tests/test_open_app.py`, `tests/test_loader.py`, `tests/test_tool_agent.py`, `tests/test_tool_executor.py`.
-- Changed: `core/agent/tool_agent.py`, `core/agent/tool_executor.py`, `app.py`, `tests/test_process_query.py`, `jarvis.spec`.
+- Changed: `core/agent/tool_agent.py`, `core/agent/tool_executor.py`, `app.py`, `tests/test_process_query.py`, `cyra.spec`.
 - Removed: `core/agent/tool_registry.py`.
 - The 6 original tools behave exactly as before; `open_app <name>` and the `roll_dice` plugin prove params + drop-in loading end-to-end; the `execute_tool` complexity-11 warning is gone; no new dependency.
 
@@ -1447,7 +1447,7 @@ Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>"
 | §5.2 Executor | Task 6 |
 | §5.3 app.py integration + regression | Task 7 |
 | §6 open_app exemplar (resolve_app split) | Task 3 |
-| §7 Plugin loader (dirs, dedupe, missing-dir, broken-skip) + jarvis.spec datas | Tasks 4, 9 |
+| §7 Plugin loader (dirs, dedupe, missing-dir, broken-skip) + cyra.spec datas | Tasks 4, 9 |
 | §7 Example plugin + README | Task 8 |
 | §8 Error handling (each row) | Tasks 4 (broken plugin), 5 (parse/validate/unknown), 6 (handler error), 1 (dup name) |
 | §9 Testing (all rows) | Tasks 1–8 |

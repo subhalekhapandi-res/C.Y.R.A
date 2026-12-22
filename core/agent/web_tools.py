@@ -46,7 +46,7 @@ CACHE_MAX_ENTRIES = 500
 
 MAX_ANSWER_WORDS = 40
 
-USER_AGENT = "JarvisPy/3.6 (local voice assistant; https://github.com/Shaan-alpha/jarvis-py)"
+USER_AGENT = "CYRAPy/3.6 (local voice assistant; https://github.com/Shaan-alpha/cyra-py)"
 
 _WIKI_SEARCH = "https://en.wikipedia.org/w/api.php"
 
@@ -132,7 +132,7 @@ def first_sentences(text, max_sentences=2, max_words=MAX_ANSWER_WORDS):
 
 
 # Returned by _wikipedia when the best match is a disambiguation page: the
-# topic has several meanings, so Jarvis asks instead of guessing one.
+# topic has several meanings, so CYRA asks instead of guessing one.
 _AMBIGUOUS = object()
 
 

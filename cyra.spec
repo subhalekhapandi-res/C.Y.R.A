@@ -1,6 +1,6 @@
-# jarvis.spec  — PyInstaller one-folder build
-# Build with:  pyinstaller jarvis.spec
-# Output:      dist/JarvisAI/  (Jarvis.exe + _internal/<bundled assets>)
+# cyra.spec  — PyInstaller one-folder build
+# Build with:  pyinstaller cyra.spec
+# Output:      dist/CYRAAI/  (CYRA.exe + _internal/<bundled assets>)
 
 from PyInstaller.utils.hooks import collect_all
 
@@ -51,13 +51,13 @@ exe = EXE(
     a.scripts,
     [],
     exclude_binaries=True,
-    name="Jarvis",
+    name="CYRA",
     # console=True shows a terminal with live logs — keep it for debug builds.
     # For real (HUD-only) deployment, set this to False so the app runs
     # windowed with no console; the HUD is then the only visible surface.
-    # (Logs still go to %APPDATA%\JarvisAI\logs\jarvis.log either way.)
+    # (Logs still go to %APPDATA%\CYRAAI\logs\cyra.log either way.)
     console=True,
-    icon="assets/jarvis.ico",
+    icon="assets/cyra.ico",
 )
 
 coll = COLLECT(
@@ -65,5 +65,5 @@ coll = COLLECT(
     a.binaries,
     a.zipfiles,
     a.datas,
-    name="JarvisAI",
+    name="CYRAAI",
 )

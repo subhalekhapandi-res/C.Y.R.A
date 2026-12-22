@@ -205,7 +205,7 @@ def _prepare_listen(recognizer, source):
         calibrated = recognizer.energy_threshold
 
         # Calibration can over-raise the threshold (noisy room / TTS tail),
-        # making Jarvis ignore normal speech. Cap it so quiet speech is heard.
+        # making CYRA ignore normal speech. Cap it so quiet speech is heard.
         recognizer.energy_threshold = min(calibrated, settings.MAX_ENERGY_THRESHOLD)
 
         _calibration["needed"] = False

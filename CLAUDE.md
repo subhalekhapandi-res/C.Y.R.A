@@ -1,4 +1,4 @@
-# CLAUDE.md — Agent onboarding for jarvis-py
+# CLAUDE.md — Agent onboarding for cyra-py
 
 > Read this first. It is the catch-up file for any fresh ("cold") agent. It
 > captures what the project is, where we are right now, the active task, and the
@@ -8,8 +8,8 @@
 
 ## 1. What this project is
 
-**jarvis-py** is a local-first AI **voice assistant** (Python, Windows-first). It
-does wake-word detection ("hey jarvis"), online/offline speech-to-text, local LLM
+**cyra-py** is a local-first AI **voice assistant** (Python, Windows-first). It
+does wake-word detection ("hey cyra"), online/offline speech-to-text, local LLM
 inference via Ollama, semantic + document (PDF) memory, a keyword/LLM tool-agent
 for OS actions, reminders, and interruptible streaming TTS with wake-word
 barge-in.
@@ -17,7 +17,7 @@ barge-in.
 - **Entry point:** [`app.py`](app.py) — the main voice loop.
 - **Architecture reference:** [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) (module map + request lifecycle). Read it before changing core flow.
 - **Roadmap:** [`PLAN.md`](PLAN.md).
-- **Repo:** `Shaan-alpha/jarvis-py`. Default branch: `main`. Latest release: `v3.2.0`.
+- **Repo:** `Shaan-alpha/cyra-py`. Default branch: `main`. Latest release: `v3.2.0`.
 
 Tech: Ollama (phi3), fastembed (ONNX embeddings), FAISS, Vosk (offline STT),
 Google STT (online, free endpoint), openWakeWord (ONNX), pyttsx3 (TTS), PyAudio,
@@ -65,12 +65,12 @@ tests pass; build-breaking lint is 0.** Next Layer-2 tools: file-system, screens
 [`PLAN.md`](PLAN.md)).
 
 **Shipped in this milestone (on `main`):**
-- **Packaging:** Windows one-folder build (`build.ps1` + `jarvis.spec`), a
+- **Packaging:** Windows one-folder build (`build.ps1` + `cyra.spec`), a
   `core/paths.py` resolver + full path migration, `core/setup/` first-run wizard
   (Ollama/model/mic/WebView2 checks + guided `ollama pull` + name capture), mic
   auto-detect, crash-recovery / graceful degradation.
 - **Frozen-build fixes (found by running the .exe, not tests):** `resource_dir()`
-  uses `sys._MEIPASS`; `jarvis.spec` uses `collect_all()` for vosk/openwakeword/
+  uses `sys._MEIPASS`; `cyra.spec` uses `collect_all()` for vosk/openwakeword/
   faiss/fastembed native libs; the HUD runs on the **main thread** when frozen
   (voice loop moved to a daemon thread). `app.py --check-paths` is a build diagnostic.
 - **Voice quality:** RAG/memory retrieval gated off chitchat + raised thresholds
@@ -82,7 +82,7 @@ tests pass; build-breaking lint is 0.** Next Layer-2 tools: file-system, screens
   (Three.js was tried then removed); empty caption box hidden; Stop button.
 
 **Known limitation:** interrupting by *speaking* mid-reply isn't supported (the
-mic hears Jarvis's own TTS — no echo cancellation). Stop button / Esc / typing
+mic hears CYRA's own TTS — no echo cancellation). Stop button / Esc / typing
 are the reliable interrupts. Model stays on `phi3` (user's call; `llama3` pulled
 locally if a swap is wanted — change `MODEL_NAME`).
 
@@ -93,17 +93,17 @@ locally if a swap is wanted — change `MODEL_NAME`).
 - Dead-code removal: `social_media()`, `schedule()` (fake placeholder timetable),
   `warm_up()` — all had no call sites.
 - Lazy-init embedder so `core`/`app` import cheaply (no model download in CI).
-- **Headline feature — the Jarvis HUD — is implemented and shipped.**
+- **Headline feature — the CYRA HUD — is implemented and shipped.**
 
 **The shipped HUD (design docs kept for reference, not as a TODO):**
-- Spec: [`docs/superpowers/specs/2026-05-30-jarvis-hud-design.md`](docs/superpowers/specs/2026-05-30-jarvis-hud-design.md)
-- Plan (all tasks complete): [`docs/superpowers/plans/2026-05-30-jarvis-hud.md`](docs/superpowers/plans/2026-05-30-jarvis-hud.md)
+- Spec: [`docs/superpowers/specs/2026-05-30-cyra-hud-design.md`](docs/superpowers/specs/2026-05-30-cyra-hud-design.md)
+- Plan (all tasks complete): [`docs/superpowers/plans/2026-05-30-cyra-hud.md`](docs/superpowers/plans/2026-05-30-cyra-hud.md)
 
 **HUD in one line:** a frameless desktop panel built with **pywebview + vanilla
 HTML/CSS/JS** (chosen over Tauri to avoid Rust+Node toolchains), connected to the
 Python core over a **local WebSocket**. It shows a **fluid glassmorphism orb**
 (a pure-CSS Siri/ChatGPT-style blob that's audio- and state-reactive — it doubles
-as the mic visualizer), streaming captions, a type-to-Jarvis input, a **Stop**
+as the mic visualizer), streaming captions, a type-to-CYRA input, a **Stop**
 button (+ Esc) to interrupt speech, and a status row, with a **time-adaptive theme**
 (cyan day / gold evening / frosted night). Launched with `python app.py --hud`; on
 first run it auto-opens regardless of the flag. The core is byte-for-byte unchanged
@@ -216,22 +216,22 @@ Ubuntu/Python 3.11. **Keep CI green** — it's a public adoption signal.
   for writable data (profile, tasks, memory, logs). When frozen (PyInstaller), CWD
   is unreliable; `resource_dir()` returns **`sys._MEIPASS`** (the `_internal/`
   folder where datas land in PyInstaller ≥ 6 — NOT the exe folder), and
-  `user_data_dir()` is `%APPDATA%\JarvisAI`. `core/paths.py` is **stdlib-only** —
+  `user_data_dir()` is `%APPDATA%\CYRAAI`. `core/paths.py` is **stdlib-only** —
   never add a project import there (circular-import risk via the logger).
-- **Frozen build (`jarvis.spec`):** native-lib / bundled-model packages
+- **Frozen build (`cyra.spec`):** native-lib / bundled-model packages
   (`vosk`, `openwakeword`, `faiss`, `fastembed`) need `collect_all()`, NOT a bare
   `hiddenimports` — vosk loads `libvosk.dll` at import, so a bare hidden-import
   crashes the frozen app. The **HUD must run on the main thread when frozen**
   (pywebview requirement): `app.main()` puts the voice loop on a daemon thread and
   calls `window.launch()` on the main thread. Verify a build with
-  `Jarvis.exe --check-paths`. Build/run details: `dist/`+`build/` are gitignored.
+  `CYRA.exe --check-paths`. Build/run details: `dist/`+`build/` are gitignored.
 - **Voice tunables (`config/settings.py`):** `WAKE_THRESHOLD` (0.3) gates false
   wake-ups; `WAKE_CONSECUTIVE` (1 frame) is how many consecutive over-threshold
   frames must fire — it was 2, but some voices/mics peak ~0.5 for only a single
   frame, so 2 silently dropped most wake attempts ("it can't hear me"). Raise it
   back to 2 if you get false wakes. `MAX_ENERGY_THRESHOLD`
   caps STT sensitivity so quiet speech is still heard. Lower/raise to taste.
-  Interrupting by *speaking* mid-reply is unsupported (mic hears Jarvis's TTS —
+  Interrupting by *speaking* mid-reply is unsupported (mic hears CYRA's TTS —
   no echo cancellation); the Stop button / Esc / typed query are the interrupts.
 - Importing `core.memory.*` historically instantiated the embedding model at
   import time (slow / downloads). It is now **lazy** (the embedder loads on first

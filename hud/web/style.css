@@ -1,73 +1,80 @@
-/* style.css — Jarvis HUD. A compact glass panel inside a native Windows 11
+/* style.css — CYRA HUD. A compact glass panel inside a native Windows 11
    window: DWM draws the rounded corners and the 1px outline (hud/window.py),
    so the panel itself is flat. Three time-adaptive themes. orb.js drives
    --level and animation speed. No backdrop-filter: the window is opaque, so
    blur only re-blurred the page's own gradient every frame. */
 
 :root {
-  --bg-0: #0b1b2b;
-  --bg-1: #070d17;
-  --blob-a: rgba(40, 170, 255, .30);
-  --blob-b: rgba(20, 230, 200, .16);
-
-  --accent: #8be9ff;
-  --accent2: #1aa0e6;
-  --halo: rgba(40, 170, 255, .5);
-  --orb-a: #8be9ff;
-  --orb-b: #3a86ff;
-  --orb-c: #41e8c6;
-
-  --text-strong: #eaf6ff;
-  --text-soft: #93b3ca;
-  --user: #a7c4dc;
-
-  --glass-fill: rgba(255, 255, 255, .06);
-  --glass-fill-hi: rgba(255, 255, 255, .11);
-  --glass-border: rgba(255, 255, 255, .12);
-  --glass-hi: rgba(255, 255, 255, .20);
-
-  --stop: #ff6b6b;
-  --stop-glow: rgba(255, 90, 90, .45);
-  --ok: #5be3a0;
-  --fail: #ff8a8a;
-
-  --font: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, sans-serif;
-  --mono: "Cascadia Code", "Consolas", ui-monospace, monospace;
+  --cyra-bg: #0B0F26;
+  --cyra-primary: #3B4CCA;
+  --cyra-accent: #00E5B4;
+  --cyra-spark: #FFB300;
+  --cyra-text: #E6F1FF;
+  --bg-0: #17287A;
+  --bg-1: #050827;
+  --blob-a: rgba(78, 99, 255, .48);
+  --blob-b: rgba(0, 255, 196, .28);
+  --accent: #C9F8FF;
+  --accent2: #00BFFF;
+  --halo: rgba(38, 230, 255, .72);
+  --orb-a: #E5FBFF;
+  --orb-b: #55DFFF;
+  --orb-c: #00FFC8;
+  --text-strong: #EAF4FF;
+  --text-soft: #B9CEFF;
+  --user: #C8D6FF;
+  --glass-fill: rgba(115, 181, 255, .12);
+  --glass-fill-hi: rgba(115, 181, 255, .20);
+  --glass-border: rgba(130, 210, 255, .28);
+  --ok: #00FFC8;
+  --fail: #FF6688;
+  --stop: #FF6688;
+  --stop-glow: #FFC400;
+  --font: "Segoe UI", Arial, sans-serif;
+  --mono: Consolas, "Courier New", monospace;
 }
 
+
 :root[data-theme="gold"] {
-  --bg-0: #1d160b;
-  --bg-1: #0b0805;
-  --blob-a: rgba(255, 170, 60, .28);
-  --blob-b: rgba(255, 90, 40, .15);
-  --accent: #ffe3a0;
-  --accent2: #ff9d2f;
-  --halo: rgba(255, 165, 55, .45);
-  --orb-a: #ffe3a0;
-  --orb-b: #ff9d2f;
-  --orb-c: #ff5e7a;
-  --text-strong: #fff3df;
-  --text-soft: #cdb08a;
-  --user: #dcc29c;
+  --bg-0: #44216F;
+  --bg-1: #150A24;
+  --blob-a: rgba(112, 73, 255, .42);
+  --blob-b: rgba(255, 188, 0, .30);
+  --accent: #FFF09C;
+  --accent2: #FFBF00;
+  --halo: rgba(255, 186, 0, .68);
+  --orb-a: #FFF5B0;
+  --orb-b: #FFB800;
+  --orb-c: #00FFC8;
+  --text-strong: #FFF4D9;
+  --text-soft: #DFC8A0;
+  --user: #E3CEA8;
+  --glass-fill: rgba(255, 192, 51, .10);
+  --glass-fill-hi: rgba(255, 192, 51, .18);
+  --glass-border: rgba(255, 202, 71, .26);
+  --stop: #FF6688;
+  --stop-glow: #FFD000;
 }
 
 :root[data-theme="frost"] {
-  --bg-0: #1a2536;
-  --bg-1: #0a0e16;
-  --blob-a: rgba(120, 170, 255, .24);
-  --blob-b: rgba(180, 200, 255, .14);
-  --accent: #eaf3ff;
-  --accent2: #6aa8ff;
-  --halo: rgba(120, 170, 255, .42);
-  --orb-a: #eaf3ff;
-  --orb-b: #6aa8ff;
-  --orb-c: #a78bfa;
-  --text-strong: #f2f6ff;
-  --text-soft: #b0bdd0;
-  --user: #bccadd;
-  --glass-fill: rgba(255, 255, 255, .08);
-  --glass-fill-hi: rgba(255, 255, 255, .13);
-  --glass-border: rgba(255, 255, 255, .17);
+  --bg-0: #123A86;
+  --bg-1: #050A20;
+  --blob-a: rgba(79, 91, 255, .46);
+  --blob-b: rgba(74, 221, 255, .26);
+  --accent: #F1F9FF;
+  --accent2: #66AFFF;
+  --halo: rgba(92, 183, 255, .68);
+  --orb-a: #F4FBFF;
+  --orb-b: #6DC5FF;
+  --orb-c: #00F0C8;
+  --text-strong: #F2F7FF;
+  --text-soft: #C1D2EC;
+  --user: #CFDDF2;
+  --glass-fill: rgba(151, 205, 255, .12);
+  --glass-fill-hi: rgba(151, 205, 255, .20);
+  --glass-border: rgba(151, 215, 255, .28);
+  --stop: #FF6688;
+  --stop-glow: #66AFFF;
 }
 
 /* Animatable so the orb eases between its full and compact sizes. */
@@ -340,7 +347,7 @@ body.has-caps .stage .pill.state, body.wizard-open .stage .pill.state {
   border: 1px solid color-mix(in srgb, var(--stop) 55%, transparent);
   background: color-mix(in srgb, var(--stop) 16%, transparent);
   color: var(--stop);
-  /* Hidden (and out of the Tab order) unless Jarvis is thinking or speaking. */
+  /* Hidden (and out of the Tab order) unless CYRA is thinking or speaking. */
   visibility: hidden;
   opacity: 0;
   transform: translateY(-50%) scale(.6);

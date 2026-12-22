@@ -1,15 +1,15 @@
-// app.js — connect to the Jarvis core, render its events, send commands.
+// app.js — connect to the CYRA core, render its events, send commands.
 (() => {
   const params = new URLSearchParams(location.hash.replace(/^#/, ""));
   const WS_URL = params.get("ws") || new URLSearchParams(location.search).get("ws") || "ws://127.0.0.1:8765";
-  const LABELS = { idle: "Say “Hey Jarvis”", listening: "Listening…", thinking: "Thinking…", speaking: "Speaking" };
+  const LABELS = { idle: "Say “Hey CYRA”", listening: "Listening…", thinking: "Thinking…", speaking: "Speaking" };
   const HISTORY_MAX = 20;
 
   const $ = (id) => document.getElementById(id);
   const body = document.body;
   const pill = $("pill");
   const capUser = $("cap-user");
-  const capJarvis = $("cap-jarvis");
+  const capCYRA = $("cap-cyra");
   const caps = document.querySelector(".caps");
   const chip = $("chip");
   const chipModel = $("chip-model");
@@ -37,7 +37,7 @@
   }
 
   function refreshCaps() {
-    const has = !!(capUser.textContent || capJarvis.textContent);
+    const has = !!(capUser.textContent || capCYRA.textContent);
     caps.classList.toggle("filled", has);
     body.classList.toggle("has-caps", has);
   }
@@ -56,17 +56,17 @@
   function showUser(text) {
     ignoreTokens = false;
     capUser.textContent = text;
-    capJarvis.textContent = "";
-    capJarvis.classList.remove("err");
+    capCYRA.textContent = "";
+    capCYRA.classList.remove("err");
     popIn(capUser);
     refreshCaps();
     caps.scrollTop = 0;
   }
 
   function showReply(text, isError) {
-    if (!capJarvis.textContent) popIn(capJarvis);
-    capJarvis.textContent = text;
-    capJarvis.classList.toggle("err", !!isError);
+    if (!capCYRA.textContent) popIn(capCYRA);
+    capCYRA.textContent = text;
+    capCYRA.classList.toggle("err", !!isError);
     refreshCaps();
     follow();
   }
@@ -99,9 +99,9 @@
 
   function onToken(text) {
     if (ignoreTokens) return;
-    if (!capJarvis.textContent) popIn(capJarvis);
-    capJarvis.classList.remove("err");
-    capJarvis.textContent += text;
+    if (!capCYRA.textContent) popIn(capCYRA);
+    capCYRA.classList.remove("err");
+    capCYRA.textContent += text;
     refreshCaps();
     follow();
   }
@@ -144,7 +144,7 @@
       setLink(false);
       failures += 1;
       if (failures === 5) {
-        showReply("Can't reach the Jarvis core at " + WS_URL + ". Is another Jarvis already running?", true);
+        showReply("Can't reach the CYRA core at " + WS_URL + ". Is another CYRA already running?", true);
       }
       setTimeout(connect, backoff);
       backoff = Math.min(backoff * 2, 5000);
@@ -163,7 +163,7 @@
     if (!text) return;
     if (!isOpen()) {
       // Keep the text so it isn't lost; say why nothing happened.
-      showReply("Jarvis core is not running.", true);
+      showReply("CYRA core is not running.", true);
       return;
     }
     showUser(text);

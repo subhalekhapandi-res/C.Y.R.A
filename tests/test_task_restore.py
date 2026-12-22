@@ -13,7 +13,7 @@ def _write_tasks(path, rows):
 def test_start_skips_unparseable_reminders(tmp_path, monkeypatch):
     # tasks.json is restored at startup, before the mic check — so one unreadable
     # row (a truncated write, a hand-edit, an older schema) used to raise straight
-    # out of TaskManager.start() and Jarvis wouldn't boot at all. Bad rows are
+    # out of TaskManager.start() and CYRA wouldn't boot at all. Bad rows are
     # dropped; the good ones still get scheduled.
     path = tmp_path / "tasks.json"
 

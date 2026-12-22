@@ -37,7 +37,7 @@ LLM_DOWN_SECONDS = 30
 
 # Wake-word sensitivity. 0.6 suited the old (degraded MME) capture path. With
 # clean WASAPI capture + resampling (see openwakeword_listener), ambient sits
-# near 0, but real "hey jarvis" utterances vary a lot by distance/articulation:
+# near 0, but real "hey cyra" utterances vary a lot by distance/articulation:
 # measured peaks ranged 0.47 (quiet) to 0.97 (clear). On some voices/mics a quiet
 # pass peaks ~0.5 but only crosses the bar for a SINGLE frame, so a 2-consecutive
 # requirement silently dropped ~4 of 5 attempts (the "it can't hear me" bug). With
@@ -57,7 +57,7 @@ VOICE_VOLUME = 1.0
 # Speech capture (speech_recognition). adjust_for_ambient_noise can push the
 # energy threshold very high in a noisy room (or right after TTS), forcing the
 # user to almost shout. Cap it here so normal-volume speech is still picked up;
-# dynamic_energy_threshold still adapts from this ceiling. Lower if Jarvis
+# dynamic_energy_threshold still adapts from this ceiling. Lower if CYRA
 # ignores you; raise if it triggers on background noise. (sr default is 300.)
 MAX_ENERGY_THRESHOLD = 400
 
@@ -67,7 +67,7 @@ MAX_ENERGY_THRESHOLD = 400
 STT_PAUSE_SECONDS = 0.9
 
 # Longest utterance (seconds). If end-of-speech is never detected (noise), this
-# is the worst-case wait before Jarvis answers — it was 12.
+# is the worst-case wait before CYRA answers — it was 12.
 STT_PHRASE_LIMIT = 8
 
 MEMORY_SIMILARITY_THRESHOLD = 0.55
@@ -137,10 +137,10 @@ HUD_WS_PORT = 8765
 
 HUD_STATS_INTERVAL = 3.0
 
-# Window size (logical px). Compact: title bar, orb, captions, input.
-HUD_WIDTH = 380
+# Window size (logical px). Balanced: enough room for the orb and longer replies.
+HUD_WIDTH = 480
 
-HUD_HEIGHT = 360
+HUD_HEIGHT = 480
 
 # Painted before the page loads; matches the panel so there's no flash.
 HUD_BACKGROUND = "#070d17"

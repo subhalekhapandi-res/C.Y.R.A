@@ -29,7 +29,7 @@ def test_resource_dir_frozen_is_meipass(monkeypatch, tmp_path):
     meipass = tmp_path / "_internal"
     meipass.mkdir()
     monkeypatch.setattr(sys, "_MEIPASS", str(meipass), raising=False)
-    monkeypatch.setattr(sys, "executable", str(tmp_path / "Jarvis.exe"))
+    monkeypatch.setattr(sys, "executable", str(tmp_path / "CYRA.exe"))
     assert paths.resource_dir() == meipass
 
 
@@ -52,5 +52,5 @@ def test_user_data_dir_frozen_is_appdata(monkeypatch, tmp_path):
     monkeypatch.setattr(paths, "is_frozen", lambda: True)
     monkeypatch.setenv("APPDATA", str(tmp_path))
     result = paths.user_data_dir()
-    assert result == tmp_path / "JarvisAI"
+    assert result == tmp_path / "CYRAAI"
     assert result.is_dir()

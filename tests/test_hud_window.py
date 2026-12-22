@@ -47,17 +47,17 @@ def test_launch_wires_the_created_window_to_the_api(monkeypatch):
 def test_launch_builds_file_url_with_ws_and_theme_fragment(monkeypatch):
     captured, _ = _launch(monkeypatch)
     assert captured.get("started") is True
-    assert captured["title"] == "Jarvis"
+    assert captured["title"] == "CYRA"
     assert captured["url"].startswith("file:///")
     assert "#ws=ws://" in captured["url"]
     assert "&theme=" in captured["url"]
     assert "?" not in captured["url"]
 
 
-def test_window_is_compact_draggable_by_title_bar_and_selectable(monkeypatch):
+def test_window_is_large_draggable_by_title_bar_and_selectable(monkeypatch):
     captured, window = _launch(monkeypatch)
     kwargs = captured["kwargs"]
-    assert (kwargs["width"], kwargs["height"]) == (380, 360)
+    assert (kwargs["width"], kwargs["height"]) == (480, 480)
     assert kwargs["easy_drag"] is False
     assert kwargs["text_select"] is True
     assert kwargs["frameless"] is True

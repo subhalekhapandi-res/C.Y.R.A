@@ -41,7 +41,7 @@ def test_prompt_is_grounded_in_the_clock_and_rules():
     assert "don't know" in prompt
     assert "Never claim" in prompt
     assert "two short sentences" in prompt
-    assert prompt.rstrip().endswith("User: what is the capital of peru\nJarvis:")
+    assert prompt.rstrip().endswith("User: what is the capital of peru\nCYRA:")
 
 
 def test_prompt_carries_recent_conversation():

@@ -1,6 +1,6 @@
 ## v3.6.0 — Grounded & Compact (2026-09-29)
 
-Jarvis now answers what it can know without guessing, keeps every reply to two
+CYRA now answers what it can know without guessing, keeps every reply to two
 sentences, remembers only what you ask it to, manages your real files safely,
 and has a compact, polished HUD. Spec:
 `docs/superpowers/specs/2026-09-28-v3.6-grounded-compact-design.md`.
@@ -10,25 +10,25 @@ and has a compact, polished HUD. Spec:
   voice stopped; the stream kept queueing the rest of the reply. (`cancel_generation`)
 - **Tool replies, reminders and errors reach the HUD** through one reply path
   (`core/speech/reply.py`); the orb no longer sticks on "thinking", and the mic
-  no longer opens while Jarvis is still speaking a tool reply.
+  no longer opens while CYRA is still speaking a tool reply.
 - **Voice and typed input match the same way** (`core/text.py`): "What's on my
   clipboard?" typed now hits its fast path, "notes.txt" survives voice input,
   and "i commute by bus" no longer mutes the volume.
 - **Stale document index never served**: a manifest detects added/removed PDFs;
   chunks are stored as JSON instead of pickle.
-- **Log rotation**: `jarvis.log` rotates at 2 MB × 3 (it had grown to 28 MB).
+- **Log rotation**: `cyra.log` rotates at 2 MB × 3 (it had grown to 28 MB).
 - **Low-RAM model settings**: `num_ctx` 2048 and `keep_alive` 10m on every
   request; warm-start skips the model preload below `MODEL_MIN_FREE_GB`; setup
   rejects `:cloud` models; the wizard pulls `MODEL_NAME` (not a hardcoded phi3).
 - **Model down → instant answer** instead of waiting out two timeouts per query.
 - **Faster voice turns** (a live "how are you" took ~26 s): "Yes Boss?" finishes
-  before the mic calibrates (it had measured Jarvis's own voice as room noise,
+  before the mic calibrates (it had measured CYRA's own voice as room noise,
   so end-of-speech was never detected); end-of-speech after 0.9 s of silence
   (was 1.2 s), utterances capped at 8 s (was 12 s), calibration once per wake;
   the model starts loading the moment the wake word fires, and warm-start's
   RAM guard is 1.5 GiB (was 3.5, which skipped the preload).
-- **"Hey Jarvis" interrupts while Jarvis is thinking**, not only while it speaks.
-- The test suite no longer writes into the real `jarvis.log`.
+- **"Hey CYRA" interrupts while CYRA is thinking**, not only while it speaks.
+- The test suite no longer writes into the real `cyra.log`.
 
 ### Added
 - **Deterministic answers** for time, date, day, battery, RAM, disk, uptime and
@@ -89,9 +89,9 @@ Tests: 291 → 617, all CI-safe. Lint clean.
   so **both processes exit and the mic is released** (no orphan left running).
   (`hud/web/*`, `hud/window.py`, `app.py`)
 - **App logo.** An arc-reactor "J" mark matching the HUD theme: `hud/web/logo.svg`
-  (favicon + title-bar brand mark) and a Pillow-drawn `assets/jarvis.png` +
-  multi-size `assets/jarvis.ico` (regen with `assets/make_logo.py`), wired into
-  `jarvis.spec` (`icon=`) for the built `.exe`/window.
+  (favicon + title-bar brand mark) and a Pillow-drawn `assets/cyra.png` +
+  multi-size `assets/cyra.ico` (regen with `assets/make_logo.py`), wired into
+  `cyra.spec` (`icon=`) for the built `.exe`/window.
 - **Orb glass refinement.** The fluid orb is now a *contained glass sphere*: a
   clipping `.orb-body` wrapper keeps the screen-blended colour layers inside a
   crisp circle over a deep base (vivid flow instead of washing out to white),
@@ -127,7 +127,7 @@ on a laptop whose OS-default mic was Bluetooth earbuds.
   Bluetooth/headset HFP mics are de-prioritised (unusable for detection).
   (`core/setup/checks.py`, `config/settings.py`, `app.py`)
 - **Wake threshold 0.6 → 0.3.** Clean WASAPI capture keeps ambient near 0, but
-  real "hey jarvis" utterances vary ~0.47–0.97 by distance/articulation; 0.3 with
+  real "hey cyra" utterances vary ~0.47–0.97 by distance/articulation; 0.3 with
   the existing 2-frame debounce fires reliably without spurious wakes.
 - **Dependency:** add `scipy` (mic-audio resampling).
 - Tests: new `tests/test_wake_resample.py`; selection + recovery tests updated.
@@ -201,7 +201,7 @@ Deep-audit follow-up (see `docs/AUDIT-2026-06-17.md`). 26 new tests; CI green.
   agent. The first v3.4 capability tool. (PR #7)
 - **Tool foundation (Layer 1)**: a tool registry + `@tool` decorator, stdlib
   argument coercion/validation, a `builtins` tool module, and a plugin loader
-  (`plugins/` plus `%APPDATA%\JarvisAI\plugins`). `decide_tool` now selects from
+  (`plugins/` plus `%APPDATA%\CYRAAI\plugins`). `decide_tool` now selects from
   the registry and returns a `ToolCall`, and `execute_tool` is a generic registry
   dispatch — both wired into the voice loop. Ships an example `roll_dice` plugin
   and plugin-authoring docs. (PR #4)
@@ -209,13 +209,13 @@ Deep-audit follow-up (see `docs/AUDIT-2026-06-17.md`). 26 new tests; CI green.
 ## v3.3.0
 
 ### Polish & Packaging
-- **Windows packaging**: `build.ps1` + `jarvis.spec` produce a one-folder
-  `dist/JarvisAI/` app via PyInstaller, bundling the Vosk + wake-word models, the
+- **Windows packaging**: `build.ps1` + `cyra.spec` produce a one-folder
+  `dist/CYRAAI/` app via PyInstaller, bundling the Vosk + wake-word models, the
   HUD UI, and the native libraries for Vosk/openWakeWord/FAISS/fastembed
   (`collect_all`). All paths resolve via `core/paths.py` (`resource_dir()` →
   PyInstaller's `_internal/` when frozen for bundled assets; `user_data_dir()` →
-  `%APPDATA%\JarvisAI`), so a packaged app reads/writes in the right places. Dev
-  (`python app.py`) is unchanged. Run `Jarvis.exe --check-paths` to verify a build.
+  `%APPDATA%\CYRAAI`), so a packaged app reads/writes in the right places. Dev
+  (`python app.py`) is unchanged. Run `CYRA.exe --check-paths` to verify a build.
 - **First-run setup wizard** (HUD): checks Ollama, the model, the microphone, and
   the WebView2 runtime; offers a guided `ollama pull`; captures your name. The HUD
   auto-launches on first run regardless of `--hud`; later launches respect the flag.
@@ -227,7 +227,7 @@ Deep-audit follow-up (see `docs/AUDIT-2026-06-17.md`). 26 new tests; CI green.
 ### Frozen build (found by running the packaged .exe)
 - `resource_dir()` resolves bundled assets via `sys._MEIPASS` (PyInstaller 6
   one-folder builds put data under `_internal/`, not beside the exe).
-- `jarvis.spec` collects the **native libraries** for Vosk/openWakeWord/FAISS/
+- `cyra.spec` collects the **native libraries** for Vosk/openWakeWord/FAISS/
   fastembed (`collect_all`) — a bare hidden-import doesn't, so `import vosk`
   crashed in the frozen app.
 - The HUD runs on the **main thread** when frozen (pywebview requires it); the
@@ -235,10 +235,10 @@ Deep-audit follow-up (see `docs/AUDIT-2026-06-17.md`). 26 new tests; CI green.
 
 ### Voice quality & interaction
 - **Interrupt controls**: a **Stop** button (and `Esc`) in the HUD instantly cut
-  Jarvis off; typing a new question also interrupts (stops the current utterance,
+  CYRA off; typing a new question also interrupts (stops the current utterance,
   clears the queue), and a newer query cancels an in-flight LLM stream instead of
   queueing behind it. (Interrupting by *speaking* isn't supported — the mic hears
-  Jarvis's own voice — so use Stop / Esc / typing.)
+  CYRA's own voice — so use Stop / Esc / typing.)
 - **No more context bleed / rambling**: document & memory retrieval is gated off
   short/greeting queries (e.g. "how are you" no longer pulls in unrelated indexed
   content), and the similarity thresholds were raised so only clearly-relevant
@@ -248,7 +248,7 @@ Deep-audit follow-up (see `docs/AUDIT-2026-06-17.md`). 26 new tests; CI green.
   utterances ("how are you") aren't cut off after the first word, plus a
   `MAX_ENERGY_THRESHOLD` cap so quiet speech is still heard in noisier rooms.
 - **No more spurious wake-ups**: `WAKE_THRESHOLD` 0.4 → 0.6 and a 2-frame debounce
-  (`WAKE_CONSECUTIVE`) so ambient noise no longer wakes Jarvis on its own.
+  (`WAKE_CONSECUTIVE`) so ambient noise no longer wakes CYRA on its own.
 - **Startup greeting** is spoken synchronously after the TTS queue starts, so it
   is no longer truncated.
 
@@ -262,7 +262,7 @@ Deep-audit follow-up (see `docs/AUDIT-2026-06-17.md`). 26 new tests; CI green.
 ## v3.2.0
 
 ### Desktop HUD (headline feature)
-- **`python app.py --hud`** launches an optional always-on-top desktop HUD panel: an animated state orb (idle / listening / thinking / speaking), a live mic waveform, streaming captions for both you and Jarvis, a type-to-Jarvis text input, and a live status row (CPU / battery / model / online). The theme auto-switches by time of day — cyan (day), gold (evening), frosted (night) — with a manual override.
+- **`python app.py --hud`** launches an optional always-on-top desktop HUD panel: an animated state orb (idle / listening / thinking / speaking), a live mic waveform, streaming captions for both you and CYRA, a type-to-CYRA text input, and a live status row (CPU / battery / model / online). The theme auto-switches by time of day — cyan (day), gold (evening), frosted (night) — with a manual override.
 - Built with **pywebview + vanilla HTML/CSS/JS**, connected to the Python core over a local **WebSocket** (`core/hud/` + `hud/`). The voice core is unchanged and fully functional without the flag — every HUD event is a no-op when `--hud` is off. Free and fully local; no new paid services.
 
 ### Internal / quality
@@ -298,7 +298,7 @@ Deep-audit follow-up (see `docs/AUDIT-2026-06-17.md`). 26 new tests; CI green.
 ## v3.1.0
 
 ### Features
-- **Wake-word barge-in**: say "hey jarvis" while Jarvis is speaking
+- **Wake-word barge-in**: say "hey cyra" while CYRA is speaking
   to cut the response and immediately listen for a new command.
   Internally: `wait_until_done_or_barge_in()` spawns a cancellable
   background wake-word listener while the TTS queue drains.
@@ -308,7 +308,7 @@ Deep-audit follow-up (see `docs/AUDIT-2026-06-17.md`). 26 new tests; CI green.
   spawn overlapping pyttsx3 threads producing "run loop already
   started" errors. The TTS worker now calls `engine.speak_sync()` so
   each sentence finishes fully before the next is dequeued.
-- **Wake-word residual buffer.** A previous session's "hey jarvis" (or
+- **Wake-word residual buffer.** A previous session's "hey cyra" (or
   TTS bleed) used to re-trigger detection within 200 ms of returning to
   sleep mode. Now the listener calls `model.reset()` plus drains 12
   audio chunks on every call.
@@ -352,7 +352,7 @@ Deep-audit follow-up (see `docs/AUDIT-2026-06-17.md`). 26 new tests; CI green.
   cosine similarity on normalized vectors. **Breaking:** existing
   vector indexes must be rebuilt — run `python build_memory.py`.
 - Wake-word listener now lazy-loads on first call and prefers a
-  project-local `models/wake/hey_jarvis_v0.1.onnx` (settings:
+  project-local `models/wake/hey_cyra_v0.1.onnx` (settings:
   `WAKE_WORD`, `WAKE_MODEL_PATH`). Package + auto-download as
   fallbacks.
 - `system_status` now speaks one tight sentence (CPU %, battery %,
@@ -387,12 +387,12 @@ Deep-audit follow-up (see `docs/AUDIT-2026-06-17.md`). 26 new tests; CI green.
 - Fixed browser handler to URL-encode and open a real Google search
 
 ## v2.2.0
-- Real wake-word detection via openWakeWord (`hey_jarvis`)
+- Real wake-word detection via openWakeWord (`hey_cyra`)
 - Replaces the broken stub that loaded every bundled pretrained model
 - WAKE_THRESHOLD pulled from settings; clean PyAudio teardown
 
 ## v2.1.0
-- Removed duplicate `User said` / `Jarvis:` console prints
+- Removed duplicate `User said` / `CYRA:` console prints
 - Centralized embedder, cached document index + memory embeddings
 - Unified tool agent/executor schema via `tool_registry` (executor was
   importing a non-existent `core.actions.system_actions` module)

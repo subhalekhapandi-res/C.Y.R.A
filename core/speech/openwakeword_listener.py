@@ -42,7 +42,7 @@ def _resample_to_16k(samples, src_rate):
 
     Force-opening a 44.1/48kHz mic at 16kHz (PyAudio + MME on Windows) yields
     degraded audio that openWakeWord scores near zero — so capture at the device's
-    native rate and resample here instead. Verified: the same "hey jarvis" that
+    native rate and resample here instead. Verified: the same "hey cyra" that
     scored ~0 force-opened at 16kHz scores ~0.97 when captured native + resampled.
     """
 
@@ -240,7 +240,7 @@ def detect_wake_word(stop_event=None, verbose=True):
     try:
 
         # Drain stale audio + warm the model on fresh silence so a
-        # previous session's "hey jarvis" or TTS bleed does not
+        # previous session's "hey cyra" or TTS bleed does not
         # immediately re-trigger detection.
 
         for _ in range(DRAIN_CHUNKS):

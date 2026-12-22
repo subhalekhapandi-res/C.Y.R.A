@@ -76,7 +76,7 @@ def test_clipboard_read_phrases_route(query):
 
 
 def test_clipboard_read_substring_in_sentence():
-    assert resolve_keyword_tool("hey jarvis what's on my clipboard please") == \
+    assert resolve_keyword_tool("hey cyra what's on my clipboard please") == \
         ToolCall("read_clipboard", {})
 
 
@@ -105,7 +105,7 @@ def test_list_files_keyword_path(phrase):
 
 
 def test_list_files_substring_in_sentence():
-    call = resolve_keyword_tool("hey jarvis list my files please")
+    call = resolve_keyword_tool("hey cyra list my files please")
     assert call is not None
     assert call.name == "list_files"
 
@@ -140,7 +140,7 @@ def test_mute_needs_a_whole_word():
     ("what time is it", "get_time"),
     ("whats the time", "get_time"),
     ("What's the time?", "get_time"),
-    ("hey jarvis what time is it please", "get_time"),
+    ("hey cyra what time is it please", "get_time"),
     ("tell me the time", "get_time"),
     ("what is todays date", "get_date"),
     ("whats the date today", "get_date"),

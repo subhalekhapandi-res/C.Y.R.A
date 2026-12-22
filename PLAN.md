@@ -1,4 +1,4 @@
-# JARVIS-PY ROADMAP
+# CYRA-PY ROADMAP
 
 > From a Python voice assistant to a full AI-powered desktop operating companion.
 
@@ -6,7 +6,7 @@
 
 ## Vision
 
-Build a modular AI desktop assistant inspired by Iron Man's JARVIS.
+Build a modular AI desktop assistant inspired by Iron Man's CYRA.
 
 The system should:
 - Work online and offline
@@ -42,7 +42,7 @@ Architecture first. No giant single files.
 > a hard two-sentence cap, explicit memory ("remember / forget"), free online
 > answers (Wikipedia, DuckDuckGo, Open-Meteo), file management across the user's
 > folders (Recycle-Bin deletes behind a "yes"), local search, faster voice turns
-> with "hey Jarvis" interrupting while thinking, and a compact HUD with native
+> with "hey CYRA" interrupting while thinking, and a compact HUD with native
 > Windows 11 corners. 617 tests pass; lint clean. See the v3.6 section below.
 >
 > **Roadmap direction: speed-first, grounded.** Offline + online, fast, and never
@@ -54,7 +54,7 @@ The "Iron Man Interface" arrived early and with a different stack than v4.0
 originally sketched: an optional always-on-top desktop panel (`python app.py
 --hud`) built with **pywebview + vanilla HTML/CSS/JS** (not Tauri/React),
 talking to the Python core over a local WebSocket. Animated state orb, live
-mic waveform, streaming captions (user + Jarvis), type-to-Jarvis input, live
+mic waveform, streaming captions (user + CYRA), type-to-CYRA input, live
 status row, and a time-adaptive theme (cyan/gold/frost). Core is byte-for-byte
 unchanged without the flag. This delivers much of v4.0's orb/waveform/subtitles
 goals — see v4.0 below for what remains.
@@ -84,7 +84,7 @@ goals — see v4.0 below for what remains.
 |---|---|
 | v2.0.0 | Initial modular architecture |
 | v2.1.0 | Tool agent + memory caching stability pass |
-| v2.2.0 | Real `hey jarvis` wake word |
+| v2.2.0 | Real `hey cyra` wake word |
 | v2.3.0 | Hybrid online/offline STT |
 | v2.4.0 | Lean install + faster routing + accurate reminders |
 | v3.0.0 | fastembed swap, lazy wake-word, production-ready |
@@ -104,8 +104,8 @@ goals — see v4.0 below for what remains.
 Goal: ship-ready binary you can hand someone.
 
 - [x] `pyproject.toml` + `__init__.py` files for clean packaging
-- [x] PyInstaller spec for a Windows build (`jarvis.spec`, one-folder — not single-file)
-- [x] Bundle Vosk + wake-word ONNX into the package (`datas` in `jarvis.spec`)
+- [x] PyInstaller spec for a Windows build (`cyra.spec`, one-folder — not single-file)
+- [x] Bundle Vosk + wake-word ONNX into the package (`datas` in `cyra.spec`)
 - [x] Smoke test (manual, documented in README/PR — **not** CI; no Windows runner)
 - [x] First-run setup wizard (profile, Ollama model pull, prerequisite checks)
 - [x] Auto-detect microphone
@@ -147,7 +147,7 @@ Goal: a clean, tagged baseline before the speed work starts.
 
 ## 🏎️ v3.5 — Responsiveness & Efficiency  ← immediate focus
 
-Goal: make Jarvis *feel* instant — measured, not guessed — without giving up
+Goal: make CYRA *feel* instant — measured, not guessed — without giving up
 offline. This is the motto milestone.
 
 - [~] **Latency instrumentation (do first)** — time each pipeline stage
@@ -181,7 +181,7 @@ offline. This is the motto milestone.
 
 ## v3.6 — Grounded & Compact (shipped as v3.6.0)
 
-Goal: answer only what Jarvis can know, keep replies short, remember only what the
+Goal: answer only what CYRA can know, keep replies short, remember only what the
 user asks, manage real files safely, and ship a compact HUD. Spec:
 `docs/superpowers/specs/2026-09-28-v3.6-grounded-compact-design.md`.
 
@@ -239,7 +239,7 @@ Goal: the data-management UI, plus the one missing interaction.
 
 - [x] Animated wake-word orb · live dual subtitles · always-on-top overlay + type input
 - [ ] **Echo cancellation** — interrupt by *speaking* mid-reply (today the mic hears
-      Jarvis's own TTS; Stop/Esc/typing are the only interrupts). The last big UX gap.
+      CYRA's own TTS; Stop/Esc/typing are the only interrupts). The last big UX gap.
 - [ ] Memory dashboard (search + edit memories)
 - [ ] Document drop zone (PDFs → auto-index)
 - [ ] Reminder list + edit
@@ -263,7 +263,7 @@ Goal: production distribution.
 
 ## Future Experiments
 
-- Voice cloning (custom Jarvis voice)
+- Voice cloning (custom CYRA voice)
 - Emotion detection from voice tone
 - Smart routines ("good morning" → schedule + weather + workspace)
 - AR / heads-up display surface

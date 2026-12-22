@@ -124,7 +124,7 @@ def search_my_documents(query):
     )
 
 
-@tool("index_documents", "Re-index the PDFs in your Jarvis documents folder", llm=False)
+@tool("index_documents", "Re-index the PDFs in your CYRA documents folder", llm=False)
 def index_documents():
 
     from core.memory.document_memory import DOCS_PATH

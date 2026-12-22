@@ -240,7 +240,7 @@ def test_clipboard_read_phrases_route(query):
 
 
 def test_clipboard_read_substring_in_sentence():
-    assert resolve_keyword_tool("hey jarvis what's on my clipboard please") == \
+    assert resolve_keyword_tool("hey cyra what's on my clipboard please") == \
         ToolCall("read_clipboard", {})
 
 

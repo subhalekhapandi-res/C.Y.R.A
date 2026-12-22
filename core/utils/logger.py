@@ -13,7 +13,7 @@ LOG_DIR = os.path.join(
 
 LOG_FILE = os.path.join(
     LOG_DIR,
-    "jarvis.log"
+    "cyra.log"
 )
 
 
@@ -55,5 +55,5 @@ logging.basicConfig(
 
 
 logger = logging.getLogger(
-    "Jarvis"
+    "CYRA"
 )

@@ -11,7 +11,7 @@
 
 - **Merged:** all work is on `main` and pushed. (Branch `feature/v3.2-packaging` still exists locally, == main.)
 - **Baseline:** `96 passed`, build-breaking flake8 `0`, quality flake8 `8` (all pre-existing). (`.\venv\Scripts\python.exe -m pytest` / `... -m flake8 . --select=E9,F63,F7,F82,F401 --count` — a `.flake8` now sets the excludes incl. `build,dist`.)
-- **Build is verified working** (PyInstaller one-folder). `.\build.ps1` → `dist\JarvisAI\`; `Jarvis.exe --check-paths` reports all assets `[OK]` and the HUD opens. Three frozen-only bugs + voice-quality issues were found by running the exe and fixed — see "Post-Phase-6" below. **Still owed: the USER's full interactive smoke-test sign-off (Task 26) before the PR/merge/tag.**
+- **Build is verified working** (PyInstaller one-folder). `.\build.ps1` → `dist\CYRAAI\`; `CYRA.exe --check-paths` reports all assets `[OK]` and the HUD opens. Three frozen-only bugs + voice-quality issues were found by running the exe and fixed — see "Post-Phase-6" below. **Still owed: the USER's full interactive smoke-test sign-off (Task 26) before the PR/merge/tag.**
 - **Plan:** [`docs/superpowers/plans/2026-05-30-v3.2-packaging.md`](2026-05-30-v3.2-packaging.md) — 28 tasks, 6 phases.
 - **Spec:** [`docs/superpowers/specs/2026-05-30-v3.2-packaging-design.md`](../specs/2026-05-30-v3.2-packaging-design.md).
 - **Execution method:** superpowers **subagent-driven-development** — fresh implementer subagent per phase, then two-stage review (spec compliance → code quality). Use the venv python (`.\venv\Scripts\python.exe`) for all subagent commands; CI is Ubuntu so keep tests CI-safe (no real mic/display/Ollama/network — inject deps).
@@ -40,7 +40,7 @@ The minor non-blocking notes (`_dispatch_command` if-chain → dict; `wizard.js`
 ## Phase 6 — agent tasks done; only the MANUAL Task 26 remains
 
 Done (committed on the branch): Task 23 `pyinstaller>=6.0` (`2f75863`), Task 24
-`jarvis.spec` + gitignore build/dist (`90143a3`), Task 25 `build.ps1` (`309f80d`),
+`cyra.spec` + gitignore build/dist (`90143a3`), Task 25 `build.ps1` (`309f80d`),
 Task 27 README build section + CHANGELOG v3.3.0 + `pyproject.toml` bump to 3.3.0
 (`51091d4`), Task 28 CLAUDE.md §2/§5/§6 + PLAN.md (`d914be6`). Suite **91 passed**,
 build-breaking lint **0**, quality lint **10** (all pre-existing), tree clean.
@@ -48,19 +48,19 @@ build-breaking lint **0**, quality lint **10** (all pre-existing), tree clean.
 **RESUME HERE — Task 26 (MANUAL, USER-ONLY):** the Windows build + smoke test.
 The agent CANNOT run it (needs a real display, mic, Ollama, and the gitignored
 models under `models/`). The checklist (plan Task 26): ensure models present →
-`.\build.ps1` → first-run HUD opens/checks/pull/name/Start + `%APPDATA%\JarvisAI\
+`.\build.ps1` → first-run HUD opens/checks/pull/name/Start + `%APPDATA%\CYRAAI\
 data\profile\user_profile.json` written → second run voice-only, `--hud` shows HUD,
-"hey jarvis" responds → degradation: Ollama-down message + alive, no-mic message +
+"hey cyra" responds → degradation: Ollama-down message + alive, no-mic message +
 clean exit. Record outcomes for the PR body.
 
 ## Post-Phase-6 — fixes found by building & voice-testing the exe (not in the plan)
 
-Running the real `Jarvis.exe` surfaced bugs that unit tests / `python app.py`
+Running the real `CYRA.exe` surfaced bugs that unit tests / `python app.py`
 could not. All fixed, committed, suite green, build re-verified. See the memory
 note `pyinstaller-freeze-gotchas` for detail.
 
 - **Frozen path resolver** (`cbd9de0`): `resource_dir()` → `sys._MEIPASS` (PyInstaller 6 puts datas in `_internal/`, not beside the exe). `.flake8` added (excludes `build,dist`). New `app.py --check-paths` diagnostic.
-- **Native libs not bundled** (`cbd9de0`): `jarvis.spec` uses `collect_all()` for vosk/openwakeword/faiss/fastembed (vosk loads `libvosk.dll` at import; a bare hiddenimport doesn't collect native DLLs/model data).
+- **Native libs not bundled** (`cbd9de0`): `cyra.spec` uses `collect_all()` for vosk/openwakeword/faiss/fastembed (vosk loads `libvosk.dll` at import; a bare hiddenimport doesn't collect native DLLs/model data).
 - **Frozen HUD crashed** (`ca8c9e6`): pywebview must own the main thread. Voice loop extracted to `_voice_loop()` on a daemon thread; `window.launch()` runs on the main thread when frozen (close window = quit). Removed `window.start_in_thread()`.
 - **Voice quality** (`dba7db3`, `faa51a8`, `7547d90`): RAG/memory retrieval gated off chitchat + thresholds raised (0.45→0.6 / 0.55) to stop hallucination from weak résumé matches; STT `pause_threshold` 0.8→1.2 (full-phrase capture); startup greeting via `speak_sync`; **typed-query barge-in** (stop+clear + an `ask_llm` generation token that cancels superseded streams); `_stream_response` extracted from `ask_llm` (complexity).
 - **Model:** staying on `phi3` (user's call). `llama3:latest` is already pulled if a quality bump is wanted later — just change `MODEL_NAME` in `config/settings.py`.

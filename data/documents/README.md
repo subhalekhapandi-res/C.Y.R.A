@@ -1,6 +1,6 @@
 # data/documents/
 
-Drop any PDFs you want Jarvis to be able to answer questions about into
+Drop any PDFs you want CYRA to be able to answer questions about into
 this folder, then run:
 
 ```bash

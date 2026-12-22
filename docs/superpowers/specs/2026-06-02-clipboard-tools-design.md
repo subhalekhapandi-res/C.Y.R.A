@@ -178,7 +178,7 @@ gracefully.
 
 - Each phrase in `_CLIPBOARD_READ` → `ToolCall("read_clipboard", {})` (parametrized).
 - `"copy hello to clipboard"` → `None` (correctly falls through to the LLM path).
-- substring-in-sentence: `"hey jarvis what's on my clipboard please"` →
+- substring-in-sentence: `"hey cyra what's on my clipboard please"` →
   `ToolCall("read_clipboard", {})`.
 
 ## Risks / mitigations

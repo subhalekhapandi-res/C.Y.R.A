@@ -105,7 +105,7 @@ class TaskManager:
 
             # Restore runs at startup, before the mic check, so an unreadable row
             # (truncated write, hand-edit, older schema) used to raise out of
-            # start() and Jarvis wouldn't boot at all. Drop the bad row instead;
+            # start() and CYRA wouldn't boot at all. Drop the bad row instead;
             # the rest of the reminders still get scheduled.
             try:
 

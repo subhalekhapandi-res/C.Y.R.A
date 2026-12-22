@@ -56,7 +56,7 @@ earns its **own module** rather than bloating `builtins.py`.
 The single root is `user_data_dir() / "workspace"`:
 
 - **Dev (source):** `<repo>/workspace`
-- **Frozen:** `%APPDATA%\JarvisAI\workspace`
+- **Frozen:** `%APPDATA%\CYRAAI\workspace`
 
 It is created lazily (`mkdir(parents=True, exist_ok=True)`) on first use, never at
 import time. A module-level resolver returns it so tests can monkeypatch one seam:
@@ -132,7 +132,7 @@ spoken form (its length report reads `"Your file has N characters…"`).
 **`list_files()`** — no params:
 
 ```python
-@tool("list_files", "List the files in your Jarvis workspace folder")
+@tool("list_files", "List the files in your CYRA workspace folder")
 def list_files():
 
     names = sorted(p.name for p in _workspace().iterdir() if p.is_file())
@@ -155,7 +155,7 @@ def list_files():
 ```python
 @tool(
     "read_file",
-    "Read a text file from your Jarvis workspace folder",
+    "Read a text file from your CYRA workspace folder",
     params={"name": {"type": "str", "required": True,
                      "desc": "the file to read, e.g. notes.txt"}},
 )
@@ -197,7 +197,7 @@ spoken output, no huge blob read aloud).
 ```python
 @tool(
     "write_file",
-    "Save text to a new file in your Jarvis workspace folder",
+    "Save text to a new file in your CYRA workspace folder",
     params={
         "name": {"type": "str", "required": True,
                  "desc": "the file name to save, e.g. notes.txt"},
@@ -238,7 +238,7 @@ never replace saved content.
 ```python
 @tool(
     "search_files",
-    "Find files in your Jarvis workspace whose name matches a query",
+    "Find files in your CYRA workspace whose name matches a query",
     params={"query": {"type": "str", "required": True,
                       "desc": "text to match against file names"}},
 )
@@ -362,7 +362,7 @@ pytest `tmp_path`):
 **`tests/test_intent_router.py`** additions:
 
 - Each phrase in `_LIST_FILES` → `ToolCall("list_files", {})` (parametrized).
-- substring-in-sentence: `"hey jarvis list my files please"` →
+- substring-in-sentence: `"hey cyra list my files please"` →
   `ToolCall("list_files", {})`.
 - `"read notes.txt"` → `None` (correctly falls through to the LLM path).
 

@@ -236,7 +236,7 @@ def load_plugins(dirs) -> None:
 - **Path resolution via `core.paths`:** bundled examples under `resource_dir()/plugins`
   and user drop-ins under `user_data_dir()/plugins` — works frozen. A directory that
   doesn't exist is simply skipped (no error).
-- **Frozen build:** `jarvis.spec` must add `plugins/` to `datas` so the bundled
+- **Frozen build:** `cyra.spec` must add `plugins/` to `datas` so the bundled
   example ships under `_internal/plugins`; otherwise it won't be found in the `.exe`.
 - **Trust model (documented in `plugins/README.md`):** plugins are *trusted local
   Python*, like an editor extension you choose to install. This is a single-user local

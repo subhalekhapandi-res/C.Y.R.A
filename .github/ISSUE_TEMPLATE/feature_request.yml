@@ -1,5 +1,5 @@
 name: 💡 Feature Request
-description: Propose an awesome new capability, tool agent, or integration for Jarvis-py.
+description: Propose an awesome new capability, tool agent, or integration for CYRA-py.
 title: "[Feature]: "
 labels: ["enhancement"]
 assignees: []
@@ -7,14 +7,14 @@ body:
   - type: markdown
     attributes:
       value: |
-        ### Propose a New Feature for Jarvis! 🚀
-        We love expanding Jarvis's capabilities. Whether it's a new local LLM integration, tool agent, or memory upgrade, let us know below!
+        ### Propose a New Feature for CYRA! 🚀
+        We love expanding CYRA's capabilities. Whether it's a new local LLM integration, tool agent, or memory upgrade, let us know below!
   - type: textarea
     id: problem
     attributes:
       label: Problem / Use Case
       description: Is your feature request related to a problem or specific workflow?
-      placeholder: e.g. I want Jarvis to control my Philips Hue smart lights locally without cloud APIs...
+      placeholder: e.g. I want CYRA to control my Philips Hue smart lights locally without cloud APIs...
     validations:
       required: true
   - type: textarea

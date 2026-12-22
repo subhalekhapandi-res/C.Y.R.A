@@ -1,6 +1,6 @@
-## 🤖 Jarvis-py Pull Request Checklist
+## 🤖 CYRA-py Pull Request Checklist
 
-Thank you for contributing to Jarvis! Please verify the following checklist before submitting your PR:
+Thank you for contributing to CYRA! Please verify the following checklist before submitting your PR:
 
 - [ ] I have tested my changes locally (voice capture, tool execution, or wake-word detection).
 - [ ] My code adheres to standard PEP-8 style guidelines and repository formatting.

@@ -1,7 +1,7 @@
 // theme.js — applies the time-of-day theme (from the URL fragment on first
 // paint, then server events); a manual override persists locally.
 const Theme = (() => {
-  const KEY = "jarvis-theme-override"; // "auto" | "cyan" | "gold" | "frost"
+  const KEY = "cyra-theme-override"; // "auto" | "cyan" | "gold" | "frost"
   const THEMES = ["cyan", "gold", "frost"];
 
   function apply(theme) {

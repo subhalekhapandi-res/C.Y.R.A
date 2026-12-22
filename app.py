@@ -128,7 +128,7 @@ EXIT_WORDS = [
 
 # Whole words only. Plain substring containment ended the session on ordinary
 # speech that merely contains an exit word ("i exited the app" -> "exit"), so
-# Jarvis went quiet mid-conversation instead of answering.
+# CYRA went quiet mid-conversation instead of answering.
 _EXIT_PATTERN = re.compile(
     r"\b(?:" + "|".join(re.escape(word) for word in EXIT_WORDS) + r")\b"
 )
@@ -379,7 +379,7 @@ def _hud_on_text_query(session, task_manager, text):
 
         return
 
-    # Barge-in: a new typed query interrupts whatever Jarvis is currently
+    # Barge-in: a new typed query interrupts whatever CYRA is currently
     # saying. Stop the current utterance and drop anything still queued so the
     # new answer doesn't play behind the old one.
     logger.info("Barge-in: cancel generation + stop_speaking + clear_queue")
@@ -572,11 +572,11 @@ def _print_paths_report():
 
 def main():
 
-    logger.info("Starting Jarvis...")
+    logger.info("Starting CYRA...")
 
     init_tools()
 
-    parser = argparse.ArgumentParser(description="Jarvis voice assistant")
+    parser = argparse.ArgumentParser(description="CYRA voice assistant")
 
     parser.add_argument(
         "--hud",
@@ -662,7 +662,7 @@ def main():
 
 def _on_wake(session):
     """The wake word fired: start loading the model, then say "Yes Boss?" to the
-    end before listening — calibrating while it still played measured Jarvis's
+    end before listening — calibrating while it still played measured CYRA's
     own voice as room noise, and end-of-speech was then never detected."""
 
     logger.info("Wake word activated")
@@ -681,9 +681,9 @@ def _on_wake(session):
 
 
 def _process_with_barge_in(query, task_manager, raw_query):
-    """Answer `query` while listening for "hey jarvis": saying it while Jarvis is
+    """Answer `query` while listening for "hey cyra": saying it while CYRA is
     still thinking cancels the answer and goes back to listening. (While it's
-    thinking nothing is playing, so the mic isn't fooled by Jarvis's voice.)"""
+    thinking nothing is playing, so the mic isn't fooled by CYRA's voice.)"""
 
     stop = threading.Event()
 
@@ -798,9 +798,9 @@ def _voice_loop(session, task_manager):
 
         except KeyboardInterrupt:
 
-            logger.info("Jarvis shutting down gracefully")
+            logger.info("CYRA shutting down gracefully")
 
-            print("\nShutting down Jarvis gracefully...")
+            print("\nShutting down CYRA gracefully...")
 
             stop_tts_queue()
 

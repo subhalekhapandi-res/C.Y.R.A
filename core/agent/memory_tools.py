@@ -24,7 +24,7 @@ from core.state.conversation import (
 
 _EVERYTHING = {"everything", "all", "it all", "all of it", "everything you know"}
 
-# First person as the user said it -> second person as Jarvis says it back.
+# First person as the user said it -> second person as CYRA says it back.
 _SECOND_PERSON = (
     (r"\bi am\b", "you are"),
     (r"\bim\b", "youre"),
@@ -75,7 +75,7 @@ def _format(value):
 
 @tool(
     "remember_fact",
-    "Remember something the user asked Jarvis to remember",
+    "Remember something the user asked CYRA to remember",
     params={"text": {"type": "str", "required": True, "desc": "what to remember"}},
     llm=False,
 )
@@ -92,7 +92,7 @@ def remember_fact(text):
     return Reply(say="Got it.", show=f"Remembered: {text}")
 
 
-@tool("recall_memory", "Say what Jarvis remembers about the user", llm=False)
+@tool("recall_memory", "Say what CYRA remembers about the user", llm=False)
 def recall_memory():
 
     items = [

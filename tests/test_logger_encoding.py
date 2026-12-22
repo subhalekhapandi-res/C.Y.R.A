@@ -18,7 +18,7 @@ def test_non_ascii_log_line_is_written(tmp_path):
     handler.setFormatter(logging.Formatter("%(message)s"))
 
     record = logging.LogRecord(
-        "Jarvis", logging.INFO, __file__, 1, "User Query: café ☕", None, None
+        "CYRA", logging.INFO, __file__, 1, "User Query: café ☕", None, None
     )
 
     # emit() swallows encoding failures (it routes them to handleError), so the
@@ -38,7 +38,7 @@ def test_log_file_rotates_instead_of_growing_forever():
 
 
 def test_the_test_suite_does_not_write_the_real_log():
-    # Test runs used to write thousands of lines into the user's jarvis.log and
+    # Test runs used to write thousands of lines into the user's cyra.log and
     # rotate it three times in one day, pushing out their real history.
     import logging
     assert lg._file_handler not in logging.getLogger().handlers

@@ -261,7 +261,7 @@ def pretty(expression):
 
 
 _QUESTION = re.compile(
-    r"^\W*(?:(?:hey |ok )?jarvis\W+)?(?:please\s+)?"
+    r"^\W*(?:(?:hey |ok )?cyra\W+)?(?:please\s+)?"
     r"(?:what(?:'s|s| is)|calculate|compute|how much is|work out|solve)\s+(.+?)"
     r"(?:\s+(?:equals?|is))?[\s?.!]*$",
     re.IGNORECASE,

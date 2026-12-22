@@ -1,8 +1,8 @@
-"""Generate the Jarvis app logo — an arc-reactor "J" mark.
+"""Generate the CYRA app logo — an arc-reactor "J" mark.
 
 Standalone build/asset tool (NOT imported by the app or tests, so Pillow stays a
 dev-only need). Draws at 4x supersample then downscales for smooth edges, and
-writes jarvis.png (256) + a multi-size jarvis.ico for the window/.exe icon.
+writes cyra.png (256) + a multi-size cyra.ico for the window/.exe icon.
 
     python assets/make_logo.py
 """
@@ -72,10 +72,10 @@ def build():
 
 def main():
     icon = build()
-    icon.save(os.path.join(HERE, "jarvis.png"))
-    icon.save(os.path.join(HERE, "jarvis.ico"),
+    icon.save(os.path.join(HERE, "cyra.png"))
+    icon.save(os.path.join(HERE, "cyra.ico"),
               sizes=[(16, 16), (32, 32), (48, 48), (64, 64), (128, 128), (256, 256)])
-    print("wrote", os.path.join(HERE, "jarvis.png"), "+ jarvis.ico")
+    print("wrote", os.path.join(HERE, "cyra.png"), "+ cyra.ico")
 
 
 if __name__ == "__main__":

@@ -1,8 +1,8 @@
 """One path for every reply: queue it for speech and show it in the HUD.
 
 Tool results, reminder confirmations and fired reminders all come through here,
-so the HUD caption and orb state match what Jarvis says, and the voice loop's
-wait-for-speech covers them (the mic no longer opens over Jarvis's own voice).
+so the HUD caption and orb state match what CYRA says, and the voice loop's
+wait-for-speech covers them (the mic no longer opens over CYRA's own voice).
 """
 
 from core.agent.registry import (
@@ -53,7 +53,7 @@ def respond(value):
 
 def announce_reminder(message):
     """A reminder fired: toast it in the HUD and queue it behind any reply
-    (speak() used to cut off whatever Jarvis was saying)."""
+    (speak() used to cut off whatever CYRA was saying)."""
 
     events.emit("reminder_fired", message=message)
 

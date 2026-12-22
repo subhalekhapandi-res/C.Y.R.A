@@ -46,7 +46,7 @@ def check_model_present(name=MODEL_NAME, get=requests.get):
 
         return _result(
             False,
-            f"Model '{name}' runs in the cloud; Jarvis only uses local models. "
+            f"Model '{name}' runs in the cloud; CYRA only uses local models. "
             f"Set MODEL_NAME in config/settings.py to a local model."
         )
 

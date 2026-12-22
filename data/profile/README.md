@@ -1,11 +1,11 @@
 # data/profile/
 
-Jarvis stores your profile here in `user_profile.json`. This is your
+CYRA stores your profile here in `user_profile.json`. This is your
 own data — gitignored.
 
 ## Auto-managed
 
-The app populates this file as you talk to Jarvis. Phrases that match
+The app populates this file as you talk to CYRA. Phrases that match
 the regex patterns in `core/memory/profile_extractor.py` get captured:
 
 | You say | Stored as |
@@ -29,5 +29,5 @@ README, e.g.:
 }
 ```
 
-Jarvis injects this into every LLM prompt so it knows who it's talking
+CYRA injects this into every LLM prompt so it knows who it's talking
 to (greeting, context grounding).

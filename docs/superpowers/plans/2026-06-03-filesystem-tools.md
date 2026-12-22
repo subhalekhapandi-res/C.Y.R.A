@@ -2,7 +2,7 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Add four sandboxed file-system tools (`list_files`, `read_file`, `write_file`, `search_files`) to the Jarvis tool agent, confined to a single workspace folder.
+**Goal:** Add four sandboxed file-system tools (`list_files`, `read_file`, `write_file`, `search_files`) to the CYRA tool agent, confined to a single workspace folder.
 
 **Architecture:** A new `core/agent/fs_tools.py` module holds the four `@tool`-decorated functions plus a workspace resolver and one path-traversal guard every tool funnels through. The loader imports the module so the decorators register; `list_files` (zero-arg) gets a keyword fast-path in the router, the rest are LLM-only.
 
@@ -212,7 +212,7 @@ Expected: FAIL with `AttributeError: module 'core.agent.fs_tools' has no attribu
 - [ ] **Step 3: Append the tool to `core/agent/fs_tools.py`**
 
 ```python
-@tool("list_files", "List the files in your Jarvis workspace folder")
+@tool("list_files", "List the files in your CYRA workspace folder")
 def list_files():
 
     names = sorted(p.name for p in _workspace().iterdir() if p.is_file())
@@ -299,7 +299,7 @@ Expected: FAIL with `AttributeError: module 'core.agent.fs_tools' has no attribu
 ```python
 @tool(
     "read_file",
-    "Read a text file from your Jarvis workspace folder",
+    "Read a text file from your CYRA workspace folder",
     params={
         "name": {
             "type": "str",
@@ -396,7 +396,7 @@ Expected: FAIL with `AttributeError: module 'core.agent.fs_tools' has no attribu
 ```python
 @tool(
     "write_file",
-    "Save text to a new file in your Jarvis workspace folder",
+    "Save text to a new file in your CYRA workspace folder",
     params={
         "name": {
             "type": "str",
@@ -494,7 +494,7 @@ Expected: FAIL with `AttributeError: module 'core.agent.fs_tools' has no attribu
 ```python
 @tool(
     "search_files",
-    "Find files in your Jarvis workspace whose name matches a query",
+    "Find files in your CYRA workspace whose name matches a query",
     params={
         "query": {
             "type": "str",
@@ -638,7 +638,7 @@ def test_list_files_keyword_path(phrase):
 
 
 def test_list_files_substring_in_sentence():
-    call = resolve_keyword_tool("hey jarvis list my files please")
+    call = resolve_keyword_tool("hey cyra list my files please")
     assert call is not None
     assert call.name == "list_files"
 

@@ -7,7 +7,7 @@ reminders are private.
 
 Say:
 
-> "hey jarvis"  
+> "hey cyra"  
 > "remind me in 10 minutes to drink water"
 
 `core/tasks/task_parser.py` regex-parses that into

@@ -35,6 +35,6 @@ pyperclip==1.11.0
 # handler receives a ServerConnection with `.request`. Older releases alias it
 # to the deprecated legacy implementation, which exposes `request_headers`
 # instead — the HUD still runs, but core/hud/ws_server.py reads no Origin and
-# the check that keeps a web page from driving Jarvis silently allows everyone.
+# the check that keeps a web page from driving CYRA silently allows everyone.
 websockets>=14.0
 pywebview>=5.0

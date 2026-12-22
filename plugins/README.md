@@ -1,7 +1,7 @@
-# Jarvis plugins
+# CYRA plugins
 
-Drop a `*.py` file in this folder (or in `%APPDATA%\JarvisAI\plugins` when
-running the packaged app) and Jarvis picks up its tools on the next launch —
+Drop a `*.py` file in this folder (or in `%APPDATA%\CYRAAI\plugins` when
+running the packaged app) and CYRA picks up its tools on the next launch —
 no core edits required.
 
 ## Contract
@@ -29,11 +29,11 @@ def roll_dice(sides=6):
 ```
 
 - Supported param `type`s: `"str"`, `"int"`.
-- The handler returns a short string Jarvis speaks back (or `None`).
+- The handler returns a short string CYRA speaks back (or `None`).
 - Files whose name starts with `_` are ignored.
-- A plugin that raises on import is logged and skipped — it won't crash Jarvis.
+- A plugin that raises on import is logged and skipped — it won't crash CYRA.
 
 ## Trust
 
-Plugins are **trusted local code** and run in Jarvis's own process — exactly
+Plugins are **trusted local code** and run in CYRA's own process — exactly
 like an editor extension you choose to install. Only add plugins you trust.

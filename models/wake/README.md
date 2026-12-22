@@ -1,16 +1,16 @@
 # models/wake/
 
-Wake-word detection ONNX. By default Jarvis listens for **"hey jarvis"**.
+Wake-word detection ONNX. By default CYRA listens for **"hey cyra"**.
 
 ## How resolution works
 
 `core/speech/openwakeword_listener.py` searches in this order:
 
-1. **Local override** at `models/wake/hey_jarvis_v0.1.onnx`
+1. **Local override** at `models/wake/hey_cyra_v0.1.onnx`
    (matches `WAKE_MODEL_PATH` in `config/settings.py`).
 2. The bundled file inside the installed `openwakeword` Python package
    (`<site-packages>/openwakeword/resources/models/`).
-3. Auto-download via `openwakeword.utils.download_models(['hey_jarvis'])`
+3. Auto-download via `openwakeword.utils.download_models(['hey_cyra'])`
    into the package directory.
 
 So you don't need to do anything — the first run will download it. If

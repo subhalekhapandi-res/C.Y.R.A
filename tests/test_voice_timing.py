@@ -75,7 +75,7 @@ def test_wake_finishes_the_greeting_before_listening_and_warms_the_model(monkeyp
     assert session.activated is True
 
 
-def test_hey_jarvis_while_thinking_cancels_the_answer(monkeypatch):
+def test_hey_cyra_while_thinking_cancels_the_answer(monkeypatch):
     cancelled = threading.Event()
     monkeypatch.setattr(app, "detect_wake_word", lambda stop_event=None, verbose=True: True)
     monkeypatch.setattr(app, "cancel_generation", cancelled.set)

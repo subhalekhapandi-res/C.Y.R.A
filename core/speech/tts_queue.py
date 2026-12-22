@@ -17,7 +17,7 @@ is_running = False
 
 def _play(text):
     """Speak one queued item and report state. The queue draining means
-    Jarvis is done talking: `idle`. The voice loop emits `listening` itself,
+    CYRA is done talking: `idle`. The voice loop emits `listening` itself,
     right before it actually listens."""
 
     try:
@@ -105,7 +105,7 @@ def clear_queue():
 def wait_until_done_or_barge_in():
     """
     Block until the TTS queue drains, OR the user says the wake word
-    again. Returns True if the user interrupted, False if Jarvis
+    again. Returns True if the user interrupted, False if CYRA
     finished speaking on its own.
     """
 

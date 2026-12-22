@@ -6,7 +6,7 @@ import core.hud.ws_server as ws
 def test_server_thread_logs_instead_of_dying_when_the_port_is_taken(
     monkeypatch, caplog
 ):
-    # Port 8765 is already bound when a second Jarvis is started (or an earlier
+    # Port 8765 is already bound when a second CYRA is started (or an earlier
     # one never exited). The bind failure used to surface as an unhandled
     # exception in a daemon thread: the app carried on, the HUD never connected,
     # and nothing explained why.
